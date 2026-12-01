@@ -3,7 +3,15 @@
         {
             "columnIndex": 2,
             "ascending": true
+        },
+        {
+            "columnIndex": 4,
+            "ascending": false
+        },
+        {
+            "columnIndex": 3,
+            "ascending": false
         }
     ],
-    "path": "~/Universidad/GitHub/horas-productividad-ecuador-ENESEM2019"
+    "path": "~/Universidad/GitHub/horas-productividad-ecuador-ENESEM2019/datos/originales"
 }
