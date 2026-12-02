@@ -16,15 +16,15 @@ Estas características pueden contribuir a que empresas con jornadas laborales s
 
 La literatura económica ha identificado que la relación entre horas de trabajo y rendimiento productivo puede ser no lineal. Asimismo, los mecanismos de fatiga y organización del trabajo pueden influir en el desempeño laboral [@pencavel2015; @collewet2017].
 
-En este contexto, la investigación examina la relación entre las horas anuales trabajadas por persona ocupada y la productividad laboral en las empresas medianas y grandes del Ecuador, utilizando microdatos de la Encuesta Estructural Empresarial (ENESEM) 2019.
+El estudio propone comparar el valor agregado anual de empresas con distintas intensidades de trabajo en noviembre, considerando la escala de empleo, el capital inicial, el sector y la provincia. El VA por ocupado y el VA por hora se mantienen como indicadores descriptivos.
 
 ## Pregunta de investigación
 
-¿Qué asociación existe entre las horas anuales trabajadas por persona ocupada y la productividad laboral de las empresas ecuatorianas incluidas en ENESEM 2019?
+¿Cómo se asocia el valor agregado de 2019 con las horas por ocupado de noviembre entre empresas de la ENESEM con empleo, capital inicial, sector y provincia comparables?
 
 ## Objetivo general
 
-Analizar la asociación entre las horas trabajadas y la productividad laboral de las empresas ecuatorianas, considerando sus diferencias sectoriales y territoriales, mediante los microdatos de ENESEM 2019.
+Describir la asociación empresarial entre intensidad horaria de noviembre y valor agregado anual, condicionada a insumos y características observables.
 
 ## Objetivos específicos
 
@@ -32,7 +32,7 @@ Analizar la asociación entre las horas trabajadas y la productividad laboral de
 
 2.  Examinar las diferencias territoriales en productividad y horas trabajadas entre las provincias del Ecuador.
 
-3.  Estimar la correlación entre las horas trabajadas y la productividad laboral, tanto a nivel general como por sector económico.
+3.  Distinguir la asociación entre insumos y valor agregado empresarial de las correlaciones descriptivas entre cocientes de productividad e intensidad.
 
 ## Justificación económica
 

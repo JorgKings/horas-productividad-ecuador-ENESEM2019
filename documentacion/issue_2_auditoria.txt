@@ -1,0 +1,90 @@
+ENESEM 2019 | Issue 2 | R version 4.6.1 (2026-06-24 ucrt) 
+ datos/originales/2019_estructural_empresarial_bdd.csv 
+                    "3c179eafe1a524195170807b2c49f696" 
+                     datos/procesados/base_estudio.rds 
+                    "f6c4d328565c670439d939c3e5be2f13" 
+                                 scripts/celdas_2019.R 
+                    "7f43576584291fe354f9768742ab74a9" 
+                    scripts/02_diagnostico_sectorial.R 
+                    "3f293081a79f07a0ce7c08d7ef040566" 
+                  scripts/03_diagnostico_territorial.R 
+                    "18dcba6c4b734ae6ee83629f7f1cc077" 
+             scripts/04_diagnostico_provincia_sector.R 
+                    "60caf6b95f3e8f192a7c6cb813704e40" 
+                    scripts/05_brechas_productividad.R 
+                    "57d7cac1f4c8217fa87607b5bc5b47aa" 
+                             scripts/auditar_issue_2.R 
+                    "b00467d4130e9bfeeba0436941359f11" 
+       datos/procesados/diagnostico_sectorial_2019.rds 
+                    "d191b09ccfa7e6252de298a7a86febc3" 
+     datos/procesados/diagnostico_territorial_2019.rds 
+                    "683e3539d6c3ecbe8619fa734c5685b7" 
+datos/procesados/diagnostico_provincia_sector_2019.rds 
+                    "981b9e0cd404c6bbf758124584ed3fa7" 
+                   datos/procesados/celdas_issue_2.csv 
+                    "da7d8c81aa98d612f15e706e12b7fbd1" 
+
+Campos del CSV para el diseno y la clasificacion:
+ [1] "f_exp"      "id_empresa" "provincia"  "cod_region" "des_region"
+ [6] "cod_letra"  "des_letra"  "cod_sector" "des_sector" "cod_tamano"
+[11] "des_tamano" "k"          "imputada"  
+Candidatos adicionales segun nombres de campos:  
+PASS Cobertura e identificacion 
+PASS Plan publicado: faltan Pst y N_fin; k es constante 
+PASS Codigos y empresas coinciden entre CSV y base procesada 
+PASS Pesos finales validos, incluido el inferior a uno 
+PASS Total expandido del marco actualizado 
+PASS Muestra conjunta historica, con VA no positivo incluido 
+PASS Grilla de sectores, provincias y cruces sin duplicados 
+PASS Cinco conteos expandidos contra cifras oficiales 
+PASS Cinco totales de empleo contra cifras oficiales 
+
+Referencia Tabla 14 (INEC), calculado sobre todos los registros:
+        sector empresas empleo empresas_calculadas empleo_calculado
+1     Comercio     7486 277140            7486.000        277140.14
+2 Construcción      789  46018             789.000         46018.09
+3  Manufactura     1927 245025            1927.000        245025.47
+4      Minería      193  32379             193.000         32379.37
+5    Servicios     4035 396331            4034.679        396330.97
+PASS Conteos y exclusiones en las 149 celdas 
+PASS Expansion e imputacion en las 149 celdas 
+PASS Distribucion de pesos en las 149 celdas 
+PASS Kish y concentracion en las 149 celdas 
+PASS Regla editorial en las 149 celdas 
+PASS Cocientes y supresion en las 149 celdas 
+PASS Cruces vacios y sin resultados economicos 
+PASS Sin corte de diez; supresion por concentracion 
+PASS Tabla CSV reproduce las tres salidas locales 
+PASS Brechas anteriores retiradas 
+PASS Ejecucion Quarto/knitr diagnostico_sectorial 
+PASS Ejecucion Quarto/knitr diagnostico_territorial 
+PASS Ejecucion Quarto/knitr problemas_potencialidades 
+
+Estado por nivel:
+                  Estado
+Nivel              Descriptivo sectorial nacional Exploratorio provincial
+  Provincia                                     0                      18
+  Provincia-sector                              0                       0
+  Sector                                        5                       0
+                  Estado
+Nivel              Sin observaciones Suprimido: cruce fuera de dominio
+  Provincia                        0                                 0
+  Provincia-sector                36                                84
+  Sector                           0                                 0
+                  Estado
+Nivel              Suprimido: empleo concentrado
+  Provincia                                    6
+  Provincia-sector                             0
+  Sector                                       0
+
+Resumen por nivel:
+             Nivel Registros Empresas_muestra Expandidas_total
+1        Provincia      3779             3677         14429.68
+2 Provincia-sector      3779             3677         14429.68
+3           Sector      3779             3677         14429.68
+  Expandidas_elegibles Imputadas_total Imputadas_elegibles
+1             13800.63              39                  38
+2             13800.63              39                  38
+3             13800.63              39                  38
+
+22 aprobadas | 0 fallidas

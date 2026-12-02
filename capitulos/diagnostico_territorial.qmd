@@ -1,67 +1,27 @@
 # Diagnóstico territorial
 
-## Caracterización territorial
+La provincia identifica la ubicación de la empresa. Una empresa puede tener establecimientos y ocupados en varias provincias. Los dominios de diseño de ENESEM 2019 son nacionales, por sección de actividad y tamaño. Los pesos permiten describir la composición territorial de la muestra expandida. La precisión de los cocientes provinciales queda sin cuantificar. [Diseño muestral INEC, §§2.1.3 y 2.1.15](https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Encuesta_Estructural_Empresarial/2019/2019_ENESEM_Metodologia%20de%20dise%C3%B1o%20muestral.pdf)
 
-El diagnóstico territorial examina las diferencias en las horas anuales trabajadas y la productividad laboral de las empresas ecuatorianas según su ubicación provincial.
+## Cobertura y resultados exploratorios
 
-El propósito es identificar patrones de heterogeneidad territorial y explorar la distribución espacial de los indicadores productivos.
-
-El análisis se realiza con los microdatos de la Encuesta Estructural Empresarial (ENESEM) 2019.
-
-## Productividad laboral por provincia
-
-La siguiente tabla presenta el número de empresas de la muestra, las horas anuales por persona ocupada y el valor agregado por trabajador para cada provincia.
+La tabla se ordena por código provincial. El total expandido comprende todos los registros con peso válido. Los dos cocientes usan únicamente empresas con horas anualizadas y empleo positivos y valor agregado finito, conservando su signo. El número efectivo de Kish describe la desigualdad de los pesos entre esas empresas. La última columna indica la participación de la mayor empresa en el empleo expandido elegible.
 
 ```{r}
 #| label: tbl-territorial
 #| echo: false
-#| message: false
-#| tbl-cap: "Horas trabajadas y productividad laboral por provincia, Ecuador 2019"
-
-tabla <- readRDS(
-  "datos/procesados/diagnostico_territorial_2019.rds"
-)
-
-tabla_mostrar <- tabla[, c(
-  "Nombre_provincia",
-  "Empresas_muestra",
-  "Horas_por_trabajador",
-  "Productividad_USD"
-)]
-
-names(tabla_mostrar) <- c(
-  "Provincia",
-  "Empresas",
-  "Horas anuales por trabajador",
-  "Productividad (USD/trabajador)"
-)
-
-knitr::kable(
-  tabla_mostrar,
-  digits = 2
-)
+#| tbl-cap: "Cobertura provincial y cocientes exploratorios de la muestra analítica"
+p <- readRDS("datos/procesados/diagnostico_territorial_2019.rds")
+visible <- p$Estado == "Exploratorio provincial"
+formato <- function(x, dec) formatC(x, format = "f", digits = dec,
+                                     big.mark = ".", decimal.mark = ",")
+economico <- function(x, dec) ifelse(visible, formato(x, dec), "Omitido")
+knitr::kable(data.frame(
+  Provincia = p$Nombre_provincia, Registros = p$Registros,
+  "Empresas expandidas" = formato(p$Expandidas_total, 1), Elegibles = p$Empresas_muestra,
+  "N efectivo" = formato(p$N_efectivo_pesos, 1),
+  "Horas anualizadas/ocupado" = economico(p$Horas_por_trabajador, 1),
+  "USD/ocupado" = economico(p$Productividad_USD, 2),
+  "Mayor cuota de empleo (%)" = formato(100*p$Cuota_max_empleo, 1), check.names = FALSE))
 ```
 
-*Fuente: Elaboración propia a partir de ENESEM 2019, INEC.*
-
-## Análisis de los resultados
-
-Los resultados evidencian diferencias territoriales en la productividad laboral.
-
-Pichincha y Guayas concentran una proporción importante de los registros empresariales analizados, mientras que otras provincias presentan tamaños de muestra considerablemente menores.
-
-Entre los resultados preliminares, Azuay y Pichincha registran indicadores agregados de productividad cercanos a USD 37.000 por trabajador.
-
-Por otra parte, existen provincias con valores relativamente reducidos e incluso indicadores agregados negativos, lo que requiere examinar la composición sectorial y las características de las empresas incluidas.
-
-Estas diferencias constituyen evidencia descriptiva de heterogeneidad territorial, pero no permiten atribuir las brechas únicamente a la localización geográfica.
-
-## Limitaciones del diagnóstico territorial
-
-La precisión de los indicadores provinciales puede verse afectada por el reducido número de observaciones disponibles en determinados territorios.
-
-Por tanto, las comparaciones deben interpretarse con precaución, particularmente en provincias con muy pocas empresas en la muestra.
-
-Los indicadores fueron construidos utilizando el factor de expansión disponible en ENESEM. Sin embargo, todavía no se han calculado errores estándar ni intervalos de confianza del diseño muestral.
-
-En consecuencia, el diagnóstico permite identificar diferencias observadas, pero no establecer formalmente su significancia estadística.
+En `r sum(visible)` provincias se muestran cocientes exploratorios. Para `r sum(!visible)` se omiten porque una sola empresa aporta al menos la mitad del denominador. Es una regla editorial de concentración. Un valor inferior a la mitad permite mostrar el descriptivo y deja abierta su incertidumbre. El estudio no asigna posiciones de desempeño a las provincias ni interpreta sus diferencias como significativas. [Regla y evidencia del Issue 2](../documentacion/issue_2_metodologia.md)

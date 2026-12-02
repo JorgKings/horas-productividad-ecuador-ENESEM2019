@@ -1,6 +1,8 @@
 
 # Diagnóstico sectorial
 
+> **Alcance sectorial.** Se presentan cinco agrupaciones nacionales de actividad. Los cocientes de este capítulo describen la muestra analítica del estudio con sus pesos finales. El INEC publica sus indicadores bajo filtros propios. La precisión de estos cocientes queda sin estimar. [Definiciones de los indicadores](datos_variables.qmd) · [Diseño, ponderación y alcance](../documentacion/issue_2_metodologia.md)
+
 ## Objetivo y alcance
 
 **Caracterizar las horas trabajadas y la productividad laboral de las empresas según su sector económico.**
@@ -194,36 +196,10 @@ Los indicadores se calculan mediante cocientes entre totales ponderados, evitand
 #| message: false
 #| tbl-cap: "Horas anuales por trabajador y productividad laboral agregada según sector, ENESEM 2019"
 
-tabla_2 <- do.call(
-  rbind,
-  lapply(
-    split(base_1, base_1$sector),
-    function(d) {
-
-      personal_expandido <- sum(
-        d$personal_ocupado *
-          d$factor_expansion
-      )
-
-      data.frame(
-        Sector = as.character(d$sector[1]),
-        Empresas = nrow(d),
-
-        Horas = sum(
-          d$horas_anuales *
-            d$factor_expansion
-        ) / personal_expandido,
-
-        Productividad = sum(
-          d$valor_agregado *
-            d$factor_expansion
-        ) / personal_expandido
-      )
-    }
-  )
-)
-
-rownames(tabla_2) <- NULL
+celdas_sector <- readRDS("datos/procesados/diagnostico_sectorial_2019.rds")
+tabla_2 <- data.frame(Sector = celdas_sector$Sector, Empresas = celdas_sector$Empresas_muestra,
+                      Horas = celdas_sector$Horas_por_trabajador,
+                      Productividad = celdas_sector$Productividad_USD)
 
 knitr::kable(
   data.frame(
@@ -249,9 +225,9 @@ No obstante, las diferencias de valor agregado por trabajador pueden responder t
 
 ### Consideración metodológica sobre las horas anuales
 
-El indicador de horas por trabajador se construye a partir de la variable `hanuales` de ENESEM 2019, dividida para el personal ocupado registrado por la empresa.
+El indicador de este capítulo divide las horas anualizadas por las personas ocupadas en noviembre.
 
-Antes de comparar estos resultados con la jornada laboral legal ecuatoriana, es necesario verificar en la documentación metodológica del INEC la construcción exacta de `hanuales`, los tipos de horas incluidos y su relación con las categorías de personal ocupado.
+El INEC anualiza las horas normales y extraordinarias de noviembre según los meses de operación. Las diferencias entre empresas pueden reflejar tanto la intensidad mensual como la duración de la actividad. [Ficha 9 del INEC](../documentacion/inec_ficha_9_2019.pdf)
 
 Por tanto, **las horas anuales por persona ocupada se interpretan como un indicador estadístico de utilización del trabajo y no como una medición directa de la jornada contractual de cada trabajador**.
 
@@ -584,7 +560,7 @@ Asimismo, reflejan la importancia de considerar la heterogeneidad empresarial an
 
 ## Síntesis del diagnóstico sectorial
 
-El diagnóstico sectorial de ENESEM 2019 evidencia diferencias relevantes en las horas anuales trabajadas y la productividad laboral de las empresas ecuatorianas.
+En la muestra analítica de ENESEM 2019, los cocientes descriptivos de horas anualizadas y valor agregado por ocupado difieren entre sectores.
 
 La minería presenta el mayor nivel agregado de valor agregado por persona ocupada, mientras que las actividades de comercio, construcción, manufactura y servicios registran valores considerablemente inferiores.
 
@@ -592,7 +568,7 @@ Sin embargo, las diferencias de productividad entre sectores no siguen una corre
 
 Adicionalmente, el análisis de las distribuciones individuales evidencia una heterogeneidad importante dentro de cada sector, particularmente en los indicadores de productividad.
 
-Estos resultados permiten identificar posibles diferencias productivas que serán examinadas posteriormente en los apartados de diagnóstico territorial, problemas y potencialidades, y evidencia correlacional.
+La comparación territorial se limita a los descriptivos exploratorios que cumplen la regla de presentación. Los cruces provincia-sector se usan para describir cobertura.
 
 En términos metodológicos, las comparaciones presentadas son descriptivas y no permiten atribuir las diferencias de productividad exclusivamente a la duración del tiempo de trabajo.
 

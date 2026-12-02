@@ -2,8 +2,14 @@
 project:
   type: book
   execute-dir: project
+  pre-render: scripts/verificar_insumos_libro.R
+  resources:
+    - documentacion/issue_1_metodologia.md
+    - documentacion/issue_2_metodologia.md
+    - documentacion/inec_ficha_9_2019.pdf
 
 book:
+  output-file: ENESEM-2019
   title: "Horas de trabajo y productividad laboral en las empresas ecuatorianas"
   subtitle: "Diagnóstico territorial y sectorial con datos de ENESEM 2019"
 
@@ -28,7 +34,7 @@ lang: es
 
 # Referencias bibliográficas
 bibliography: references.bib
-csl: https://www.zotero.org/styles/apa
+csl: documentacion/apa.csl
 
 # Configuración general
 toc: true
@@ -52,10 +58,13 @@ format:
 
   pdf:
     documentclass: scrreprt
-    pdf-engine: xelatex
-    mainfont: "Georgia"
+    pdf-engine: pdflatex
+    fontfamily: lmodern
     fontsize: 12pt
-    linestretch: 1.5
+    latex-auto-install: false
+    include-in-header:
+      text: |
+        \linespread{1.5}
 
     colorlinks: true
     linkcolor: "blue"

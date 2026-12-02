@@ -1,164 +1,23 @@
 # Problemas y potencialidades productivas
 
-## Identificación de brechas de productividad
+## Cobertura de los cruces provincia-sector
 
-La identificación de problemas y potencialidades se desarrolla mediante la comparación de indicadores productivos entre provincias y sectores económicos.
-
-Para cada combinación provincia-sector, se calcula la diferencia porcentual entre su productividad laboral y el indicador agregado nacional correspondiente al mismo sector.
-
-La brecha de productividad se define como:
-
-$$
-B_{ps} =
-\left(
-\frac{P_{ps}}{P_s} - 1
-\right)\times 100
-$$
-
-Donde:
-
-- $B_{ps}$: brecha porcentual de productividad de la provincia $p$ en el sector $s$.
-- $P_{ps}$: productividad laboral de la combinación provincia-sector.
-- $P_s$: productividad laboral agregada del sector a escala nacional.
-
-Una brecha positiva indica que la productividad del grupo se encuentra por encima de su referencia sectorial. Una brecha negativa indica que está por debajo.
-
-Estos indicadores constituyen medidas relativas de desempeño productivo, no estimaciones directas de eficiencia técnica.
-
-## Potencialidades productivas
-
-La siguiente tabla presenta las combinaciones provincia-sector con las mayores brechas positivas.
+La siguiente tabla muestra cuántas de las 24 provincias aportan empresas por sector. Incluye la grilla completa, incluso los cruces sin registros. Una celda sin observaciones indica ausencia en la muestra. La actividad económica de esa celda en la población queda desconocida.
 
 ```{r}
-#| label: tbl-potencialidades
+#| label: tbl-cobertura-cruces
 #| echo: false
-#| message: false
-#| tbl-cap: "Principales brechas positivas de productividad, Ecuador 2019"
-
-brechas <- readRDS(
-  "datos/procesados/brechas_productividad_2019.rds"
-)
-
-positivas <- subset(
-  brechas,
-  is.finite(Brecha_productividad_pct) &
-    Brecha_productividad_pct > 0
-)
-
-positivas <- positivas[
-  order(-positivas$Brecha_productividad_pct),
-]
-
-tabla_positivas <- head(
-  positivas[, c(
-    "Provincia",
-    "Sector",
-    "Empresas_muestra",
-    "Brecha_productividad_pct",
-    "Diferencia_horas"
-  )],
-  8
-)
-
-knitr::kable(
-  tabla_positivas,
-  digits = 2,
-  col.names = c(
-    "Provincia",
-    "Sector",
-    "Empresas",
-    "Brecha (%)",
-    "Diferencia de horas"
-  )
-)
+#| tbl-cap: "Cobertura observada de los cruces provincia-sector"
+x <- readRDS("datos/procesados/diagnostico_provincia_sector_2019.rds")
+por_sector <- lapply(split(x, x$Sector), function(d) {
+  data.frame(Sector = d$Sector[1], Provincias = nrow(d),
+    "Con registros" = sum(d$Registros > 0),
+    "Con elegibles" = sum(d$Empresas_muestra > 0),
+    "Sin registros" = sum(d$Registros == 0), check.names = FALSE)
+})
+knitr::kable(do.call(rbind, por_sector), row.names = FALSE)
 ```
 
-*Fuente: Elaboración propia a partir de ENESEM 2019, INEC.*
+Los cruces provincia-sector quedan fuera de los dominios nacionales previstos por el diseño. La comparación de brechas requeriría además la incertidumbre del cociente local y de su referencia sectorial, que contiene a las propias empresas de la provincia. Por esas razones se retiran las clasificaciones anteriores de potencialidades y rezagos. El recuento de diez empresas por sí solo carece de respaldo como criterio de precisión para estos cruces.
 
-### Interpretación de las potencialidades
-
-Entre los resultados destaca el sector servicios de Azuay, que presenta una brecha positiva de productividad del 177,51 %, acompañada de 162,3 horas anuales menos por trabajador respecto a la referencia sectorial.
-
-También sobresale el sector minero de Pichincha, cuya productividad supera en 72,33 % la referencia nacional del sector.
-
-Estos resultados permiten identificar actividades económicas que merecen un análisis más detallado para comprender sus características productivas.
-
-Sin embargo, las diferencias podrían estar relacionadas con intensidad de capital, tecnología, especialización empresarial o valores extremos.
-
-No es posible afirmar que representen una mayor eficiencia laboral únicamente con estos indicadores.
-
-## Posibles problemas productivos
-
-La siguiente tabla presenta las combinaciones provincia-sector con las mayores brechas negativas.
-
-```{r}
-#| label: tbl-problemas
-#| echo: false
-#| message: false
-#| tbl-cap: "Principales brechas negativas de productividad, Ecuador 2019"
-
-negativas <- subset(
-  brechas,
-  is.finite(Brecha_productividad_pct) &
-    Brecha_productividad_pct < 0
-)
-
-negativas <- negativas[
-  order(negativas$Brecha_productividad_pct),
-]
-
-tabla_negativas <- head(
-  negativas[, c(
-    "Provincia",
-    "Sector",
-    "Empresas_muestra",
-    "Brecha_productividad_pct",
-    "Diferencia_horas"
-  )],
-  10
-)
-
-knitr::kable(
-  tabla_negativas,
-  digits = 2,
-  col.names = c(
-    "Provincia",
-    "Sector",
-    "Empresas",
-    "Brecha (%)",
-    "Diferencia de horas"
-  )
-)
-```
-
-*Fuente: Elaboración propia a partir de ENESEM 2019, INEC.*
-
-### Interpretación de los posibles problemas
-
-Los resultados muestran brechas negativas importantes en determinadas combinaciones provincia-sector.
-
-Entre ellas destaca el sector servicios de Imbabura, que registra una productividad 54,78 % inferior a la referencia sectorial, pese a presentar aproximadamente 200,9 horas anuales adicionales por trabajador.
-
-También se identifican brechas negativas en actividades mineras de El Oro y Azuay, así como en el comercio de Loja.
-
-Estas diferencias pueden orientar la identificación de posibles problemas productivos, pero no constituyen evidencia suficiente para determinar sus causas.
-
-Una productividad relativamente baja podría reflejar características del capital empresarial, diferencias tecnológicas, composición productiva u otras condiciones no observadas.
-
-## Síntesis del diagnóstico
-
-El análisis identifica una heterogeneidad considerable en las condiciones productivas de las empresas ecuatorianas.
-
-Algunas combinaciones provincia-sector presentan mayor productividad relativa con menos horas de trabajo, mientras que otras registran menor productividad pese a jornadas relativamente más extensas.
-
-No obstante, estos patrones no son uniformes y no deben interpretarse como evidencia causal de que una reducción de horas aumentaría la productividad.
-
-## Precauciones metodológicas
-
-Para este diagnóstico preliminar se presentan indicadores únicamente de combinaciones provincia-sector con al menos diez empresas observadas.
-
-De las 84 combinaciones identificadas, 50 tienen menos de diez empresas y requieren especial precaución.
-
-El umbral utilizado es un criterio exploratorio de presentación y no garantiza precisión estadística.
-
-Además, las brechas de productividad dependen de la estructura sectorial, de las ponderaciones aplicadas y de la composición de las empresas incluidas en cada grupo.
+El estudio conserva la provincia como característica de la empresa y el sector como característica de su actividad. Se pueden emplear como controles en el diseño B propuesto. La interpretación se limita a asociaciones empresariales condicionadas a las características observadas. [Regla de presentación y tabla de celdas](../documentacion/issue_2_metodologia.md)

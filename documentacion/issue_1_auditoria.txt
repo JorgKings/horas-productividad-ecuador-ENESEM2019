@@ -1,0 +1,226 @@
+AUDITORIA ISSUE 1 | ENESEM 2019
+ R version 4.6.1 (2026-06-24 ucrt) 
+MD5:
+datos/originales/2019_estructural_empresarial_bdd.csv         documentacion/Diccionario de Datos Tomo I.ods 
+                   "3c179eafe1a524195170807b2c49f696"                    "19fd24292dfa536e515752c54bc4a6d2" 
+         documentacion/Perfil de Metadatos Tomo I.ods                   documentacion/inec_ficha_9_2019.pdf 
+                   "74333c5e1d036afd6c372d752622a151"                    "30bd21cf63136f792b2298ff6927027b" 
+                           scripts/01_preparar_base.R                             scripts/auditar_issue_1.R 
+                   "f350c415da3886b73726e559fc348ed3"                    "0d5b0a989c2803b46126683c64ec6abb" 
+                    datos/procesados/base_estudio.rds 
+                   "f6c4d328565c670439d939c3e5be2f13" 
+
+Empleo y temporalidad: candidatos lexicos (incluye salarios, costos y otras coincidencias).
+ codigo                                                                                                     etiqueta
+  v5055  Oficiales, Operarios y Artesanos de artes Mecánicas y de otros oficios permanente (tiempo completo) hombres
+  v5056  Oficiales, Operarios y Artesanos de artes Mecánicas y de otros oficios permanente (tiempo completo) mujeres
+  v5057   Oficiales, Operarios y Artesanos de artes Mecánicas y de otros oficios permanente (tiempo parcial) hombres
+  v5058   Oficiales, Operarios y Artesanos de artes Mecánicas y de otros oficios permanente (tiempo parcial) mujeres
+  v5059                      Oficiales, Operarios y Artesanos de artes Mecánicas y de otros oficios temporal hombres
+  v5060                      Oficiales, Operarios y Artesanos de artes Mecánicas y de otros oficios temporal mujeres
+  v5124                       Personal de Apoyo administrativo / Empleados de oficina - sueldo y salario año hombres
+  v5125                       Personal de Apoyo administrativo / Empleados de oficina - sueldo y salario año mujeres
+  v5126                         Personal de Apoyo administrativo / Empleados de oficina - sueldo y salario año total
+  v5133            Trabajadores de los Servicios y Vendedores de Comercios y Mercados - sueldo y salario año hombres
+  v5134            Trabajadores de los Servicios y Vendedores de Comercios y Mercados - sueldo y salario año mujeres
+  v5135              Trabajadores de los Servicios y Vendedores de Comercios y Mercados - sueldo y salario año total
+  v5142 Agricultores y Trabajadores Calificados Agropecuarios, Forestales y Pesqueros - sueldo y salario año hombres
+  v5143 Agricultores y Trabajadores Calificados Agropecuarios, Forestales y Pesqueros - sueldo y salario año mujeres
+  v5144   Agricultores y Trabajadores Calificados Agropecuarios, Forestales y Pesqueros - sueldo y salario año total
+  v5169                          Trabajadores no calificados, Ocupaciones elementales - sueldo y salario año hombres
+  v5170                          Trabajadores no calificados, Ocupaciones elementales - sueldo y salario año mujeres
+  v5171                            Trabajadores no calificados, Ocupaciones elementales - sueldo y salario año total
+
+Codigos de empleo total, horas y funcionamiento:
+    codigo                                etiqueta
+     v5090    Total de Personal Ocupado según sexo
+     v5174        Total horas trabajadas noviembre
+     v5430 Total de Personal Ocupado por provincia
+ totalpeoc                        Personal ocupado
+  hanuales                           Horas anuales
+
+Identidad h = 12*m por imputacion (1 si, 2 no):
+           
+estado         1    2  Sum
+  coincide    36 3691 3727
+  excepcion    3   49   52
+  faltante     0    0    0
+  Sum         39 3740 3779
+
+Multiplicador implicito h/m para m>0 (no es una medicion de meses):
+
+   0    1    3    4    5    6    7    8    9   10   12 
+  29    2    1    3    5    3    2    3    1    3 3654 
+Coincidencias cero/cero: 73 
+
+Excepciones por empresa:
+  id_empresa hanuales  v5174 totalpeoc imputada
+ 13602337019        0  11501        43        2
+ 13627002054        0  10320        43        2
+ 13705951092        0  15360        96        2
+ 13707918092        0  99120       413        2
+ 13709324092     2880    960         4        2
+ 13779035179        0   4980        19        2
+ 13824471171        0 136829       570        2
+ 13824750178        0   9431        60        2
+ 13825326175        0  32640       137        2
+ 13825514176        0   3674        16        1
+ 13826484173        0  28191       115        2
+ 13826735176    99225  14175        63        2
+ 13829380174        0 232452       939        2
+ 14598483095        0   5120        33        2
+ 14607072095    14880  14880        93        1
+ 14623399177    35520   8880        37        2
+ 14647786031    35802   3978        17        2
+ 14703064095        0   8320        53        2
+ 14706543172        0  16560        69        2
+ 14711383175        0  46992       285        2
+ 14717653123     6720   1120         7        2
+ 14745001093     3840    480         2        2
+ 14745215077        0  50640       211        2
+ 14749468093        0   3840        16        2
+ 14767293179     7640   1528         8        2
+ 14783138175        0   7440        31        2
+ 14786327173        0   6963        28        2
+ 14789865176    20150   2015        12        2
+ 14807443179        0   5520        23        2
+ 14814951091        0   2400        10        2
+ 14826400171        0 269103      1185        2
+ 14834744075        0   2805        18        2
+ 14839280131    43800   8760        52        2
+ 14841569076    97120  19424       145        2
+ 14844591099    10320  10320        43        1
+ 14849542126     8640   1440         6        2
+ 14873344092        0   3680        23        2
+ 22314260094     7200   1200         8        2
+ 44312881133    20800   2080        13        2
+ 44397525098        0 380400      1635        2
+ 46682947179        0  15600        65        2
+ 46702457017    17920   2560        16        2
+ 46731504130    44160   5520        23        2
+ 46781569135        0   4800        20        2
+ 46838936105    19360   3872        24        2
+ 47093269094        0   1920         8        2
+ 47260498092     4800    960         6        2
+ 47570552135      560    140         1        2
+ 47742701171       10      1         1        2
+ 47782292095        0  20512       102        2
+ 47786111095     5120   1280         8        2
+ 47801686091    15360   1920        12        2
+
+Distribuciones sin ponderar, sin recorte:
+                                     NA_o_inf cero negativo              0%              1%            25%            50%            75%            99%
+hanuales                                    0  102        0  0.00000000e+00  0.00000000e+00 6.11520000e+04 1.59924000e+05 4.17960000e+05 5.45527248e+06
+v5174                                       0   73        0  0.00000000e+00  0.00000000e+00 5.28000000e+03 1.35200000e+04 3.51075000e+04 4.54606040e+05
+totalpeoc                                   0   72        0  0.00000000e+00  0.00000000e+00 2.50000000e+01 6.70000000e+01 1.64000000e+02 1.97564000e+03
+valag                                       0    1      141 -7.39915252e+08 -3.11563078e+06 6.10055500e+05 1.58145300e+06 4.24970800e+06 7.42456845e+07
+f_exp                                       0    0        0  9.44700461e-01  1.00000000e+00 1.00000000e+00 1.00000000e+00 1.00000000e+00 3.84932647e+01
+v4145                                       0   91        0  0.00000000e+00  0.00000000e+00 4.51305000e+05 1.70071900e+06 6.38727650e+06 2.10006382e+08
+sal31dic                                    0   84        0  0.00000000e+00  0.00000000e+00 5.10270500e+05 1.89349800e+06 6.87540150e+06 2.37530951e+08
+capital_edificios_equipo_inicial_usd        0  102        0  0.00000000e+00  0.00000000e+00 3.28936500e+05 1.24748200e+06 4.61424200e+06 1.38555357e+08
+horas_anualizadas_por_ocupado_nov         102    0        0  1.00000000e+01  1.68000000e+03 2.00955224e+03 2.77242857e+03 2.88000000e+03 3.74486629e+03
+va_anual_por_ocupado_nov                   72    1      136 -7.14968300e+06 -6.57015634e+04 1.44931604e+04 2.26373478e+04 3.81488303e+04 4.65478778e+05
+va_anual_por_hora_anualizada              102    1      132 -3.72379323e+03 -2.41310158e+01 5.64510803e+00 8.98906250e+00 1.57396866e+01 2.25131437e+02
+horas_nov_por_ocupado_nov                  72    1        0  0.00000000e+00  1.44702734e+02 1.68000000e+02 2.31443850e+02 2.40000000e+02 3.12030568e+02
+                                               100%
+hanuales                             2.53827240e+07
+v5174                                2.11522700e+06
+totalpeoc                            9.95800000e+03
+valag                                4.19723362e+09
+f_exp                                2.37623365e+02
+v4145                                1.17274372e+10
+sal31dic                             1.18529755e+10
+capital_edificios_equipo_inicial_usd 9.44627381e+09
+horas_anualizadas_por_ocupado_nov    4.38256764e+03
+va_anual_por_ocupado_nov             1.31525110e+07
+va_anual_por_hora_anualizada         1.13544150e+06
+horas_nov_por_ocupado_nov            3.65213970e+02
+
+Extremos de intensidad por encima de 360 horas/mes (manual, revision):
+  id_empresa   v5174 totalpeoc horas_nov_por_ocupado_nov
+ 47008897090 1155537      3164                   365.214
+
+Muestras independientes por estimando; las exclusiones pueden coincidir:
+                          validas excluidas imputadas_validas
+intensidad_anual             3677       102                38
+va_persona                   3707        72                39
+va_hora                      3677       102                38
+anual_A                      3677       102                38
+mensual                      3707        72                39
+B                            3706        73                39
+B_sin_imputadas              3667       112                 0
+B_va_positivo                3569       210                38
+B_capital_positivo           3629       150                39
+B_horas_anuales_positivas    3677       102                38
+oficial_valagpo              3570       209                38
+oficial_valagh               3544       235                37
+Exclusiones B consecutivas:
+
+       1_VA    2_empleo     3_horas 4_controles  5_elegible 
+          0          72           1           0        3706 
+
+Controles externos nacionales, con los filtros por indicador de cuadro 8:
+           empresas              empleo         VA_millones          va_persona             va_hora pesos_menores_a_uno 
+        14429.67857        996894.04033         31483.56404         33718.61147            12.83144             1.00000 
+Sensibilidad del VA/h nacional, cociente de sumas (N y USD/h):
+                     [,1]     [,2]
+publicado            3544 12.83144
+publicado_comun      3544 12.83144
+doce_meses_comun     3544 12.82096
+doce_meses_elegibles 3569 12.84565
+
+Sensibilidad A: N, intensidad mediana, Pearson y Spearman con VA/persona. 
+Unidad de intensidad en TODOS los escenarios: horas por persona y mes (h anual /12 solo para comparar la escala). Sin pesos, sin inferencia.
+                            n   mediana      pearson      spearman
+anual_comun              3677 231.03571 -0.047716351 -0.0074979296
+noviembre_comun          3677 231.30719 -0.048977647 -0.0097811391
+noviembre_B              3706 231.46682 -0.048162312 -0.0080595526
+noviembre_sin_imputadas  3667 231.66667 -0.049171255 -0.0092681521
+anual_sin_imputadas      3639 231.27485 -0.048478120 -0.0084507410
+anual_solo_coincidencias 3654 231.46682 -0.012961200 -0.0097814361
+anual_central            3534 231.08153 -0.055958282 -0.0096855626
+
+Acoplamiento: VA/E = (H/E)*(VA/H). Descomposicion de la covarianza logaritmica
+             n       cov_h_va  menos_cov_h_e menos_cov_va_e          var_e           suma      observada 
+ 3544.00000000     1.64452544    -2.01968579    -1.61594478     1.97483028    -0.01627485    -0.01627485 
+
+Diseno B. Continuas: correlaciones; matriz centrada y estandarizada con dummies:
+                                      totalpeoc horas_nov_por_ocupado_nov capital_edificios_equipo_inicial_usd
+totalpeoc                            1.00000000               0.057234480                          0.345059761
+horas_nov_por_ocupado_nov            0.05723448               1.000000000                         -0.007664351
+capital_edificios_equipo_inicial_usd 0.34505976              -0.007664351                          1.000000000
+                      n columnas_sin_intercepto                   rango               condicion 
+            3706.000000               30.000000               30.000000                4.474842 
+                                             prueba resultado
+                         CSV de la edicion auditada      PASS
+                Dimensiones, identificacion y orden      PASS
+                        Codigos originales intactos      PASS
+   Inventario completo de etiquetas del diccionario      PASS
+                       Identidad de horas mensuales      PASS
+                   Identidad de empleo de noviembre      PASS
+          Nueve grupos ocupacionales suman el total      PASS
+                          Valor agregado al centavo      PASS
+            Marca de imputacion contra nota tecnica      PASS
+                       Clasificacion exhaustiva 12x      PASS
+              Banderas y multiplicadores de la base      PASS
+        Multiplicadores positivos distintos de doce      PASS
+        Distinguir cero/cero de exposicion positiva      PASS
+ Horas anualizadas por ocupado (actividad positiva)      PASS
+               VA anual por ocupado, incluido signo      PASS
+                  VA anual por hora, incluido signo      PASS
+   Intensidad de noviembre, incluye cero registrado      PASS
+               Compatibilidad de nombres historicos      PASS
+                    Capital inicial por componentes      PASS
+                 Muestra B y reglas de elegibilidad      PASS
+                           Conteos analiticos A y B      PASS
+        Validez del factor final: finito y positivo      PASS
+      Totales nacionales INEC al redondeo publicado      PASS
+               Valor agregado por persona publicado      PASS
+                  Valor agregado por hora publicado      PASS
+                Identidad del producto de cocientes      PASS
+     Descomposicion de covarianza con divisor comun      PASS
+                   Diseno B sin colinealidad exacta      PASS
+          Tabla Quarto reproduce muestras auditadas      PASS
+                       Enlaces de evidencia locales      PASS
+
+30 aprobadas | 0 fallidas
