@@ -1,0 +1,18 @@
+Issue 5 | Validación local de Git y reproducibilidad
+APROBADA | Fuentes científicas y entradas del orquestador presentes y versionadas 
+APROBADA | CSV de la edición pública auditada, con LF o CRLF 
+APROBADA | Archivo local de instrucciones presente, excluido por info/exclude y ajeno al índice 
+APROBADA | Reglas compartidas cubren productos, sesiones y registros locales 
+APROBADA | Ninguna alta privada preparada 
+APROBADA | Inventario completo y propuesta limitada a las rutas acordadas 
+APROBADA | Archivos propuestos conservados en disco con sus huellas originales 
+APROBADA | README contiene los comandos y los formatos del proyecto 
+APROBADA | Enlaces locales del README disponibles 
+APROBADA | Versiones del entorno contrastadas con el manifiesto 
+APROBADA | Orquestador R analizable y etapas 01 a 09 disponibles 
+APROBADA | Sesión limpia desde el CSV reconstruye la base sin productos previos 
+APROBADA | Insumos certificados vigentes para el libro 
+APROBADA | Texto seleccionado sin patrones detectados de rutas privadas, claves o credenciales 
+Archivos rastreados: 180 | bajas propuestas: 139 | restantes en la propuesta: 41 
+APROBADA | Índice idéntico al inicial (SHA-256) y ningún cambio preparado 
+Resultado: 15 aprobadas, 0 fallidas. 

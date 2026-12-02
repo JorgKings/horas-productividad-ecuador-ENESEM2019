@@ -1,0 +1,10 @@
+componente	version	uso
+R	4.6.1	Intérprete y scripts
+Quarto	1.10.19	Compilación del libro
+Pandoc	3.10	Distribuido con Quarto
+pdfTeX	3.141592653-2.6-1.40.29	Motor de pdfLaTeX en TeX Live 2026
+knitr	1.52	Ejecución de capítulos
+rmarkdown	2.32	Integración de R y Quarto
+ggplot2	4.0.3	Figuras
+tinytex	0.61	Integración de LaTeX con R
+jsonlite	2.0.0	Validación bibliográfica del Issue 4

@@ -1,0 +1,273 @@
+Compilación de las fuentes revisadas. Se reutilizan los productos certificados del Issue 3.
+Quarto render --to html --no-clean
+Running script 'scripts/verificar_insumos_libro.R'
+
+
+[1/9] index.qmd
+
+
+processing file: index.qmd
+1/3                  
+2/3 [unnamed-chunk-1]
+3/3                  
+output file: index.knit.md
+
+
+[2/9] capitulos\introduccion.qmd
+
+[3/9] capitulos\revision_literatura.qmd
+
+[4/9] capitulos\datos_variables.qmd
+
+
+processing file: datos_variables.qmd
+1/3                  
+2/3 [tbl-tratamiento]
+3/3                  
+output file: datos_variables.knit.md
+
+
+[5/9] capitulos\diagnostico_sectorial.qmd
+
+
+processing file: diagnostico_sectorial.qmd
+1/17                           
+2/17 [preparar-datos-sectorial]
+3/17                           
+4/17 [tbl-distribucion]        
+5/17                           
+6/17 [tbl-indicadores]         
+7/17                           
+8/17 [fig-horas-sector]        
+9/17                           
+10/17 [fig-productividad-sector]
+11/17                           
+12/17 [tbl-dispersion]          
+13/17                           
+14/17 [fig-caja-horas]          
+15/17                           
+16/17 [fig-caja-productividad]  
+17/17                           
+output file: diagnostico_sectorial.knit.md
+
+
+[6/9] capitulos\diagnostico_territorial.qmd
+
+
+processing file: diagnostico_territorial.qmd
+1/3                  
+2/3 [tbl-territorial]
+3/3                  
+output file: diagnostico_territorial.knit.md
+
+
+[7/9] capitulos\problemas_potencialidades.qmd
+
+
+processing file: problemas_potencialidades.qmd
+1/3                       
+2/3 [tbl-cobertura-cruces]
+3/3                       
+output file: problemas_potencialidades.knit.md
+
+
+[8/9] capitulos\evidencia_correlacional.qmd
+
+
+processing file: evidencia_correlacional.qmd
+1/15                            
+2/15 [unnamed-chunk-1]          
+3/15                            
+4/15 [tbl-historica-general]    
+5/15                            
+6/15 [tbl-historica-ponderada]  
+7/15                            
+8/15 [fig-historica-dispersion] 
+9/15                            
+10/15 [tbl-historica-sector]     
+11/15                            
+12/15 [tbl-historica-sector-peso]
+13/15                            
+14/15 [tbl-historica-mineria]    
+15/15                            
+output file: evidencia_correlacional.knit.md
+
+
+[9/9] capitulos\referencias.qmd
+
+Output created: _book\index.html
+
+Quarto render --to pdf --no-clean
+Running script 'scripts/verificar_insumos_libro.R'
+
+
+[1/9] index.qmd
+
+
+processing file: index.qmd
+1/3                  
+2/3 [unnamed-chunk-1]
+3/3                  
+output file: index.knit.md
+
+
+[2/9] capitulos\introduccion.qmd
+
+[3/9] capitulos\revision_literatura.qmd
+
+[4/9] capitulos\datos_variables.qmd
+
+
+processing file: datos_variables.qmd
+1/3                  
+2/3 [tbl-tratamiento]
+3/3                  
+output file: datos_variables.knit.md
+
+
+[5/9] capitulos\diagnostico_sectorial.qmd
+
+
+processing file: diagnostico_sectorial.qmd
+1/17                           
+2/17 [preparar-datos-sectorial]
+3/17                           
+4/17 [tbl-distribucion]        
+5/17                           
+6/17 [tbl-indicadores]         
+7/17                           
+8/17 [fig-horas-sector]        
+9/17                           
+10/17 [fig-productividad-sector]
+11/17                           
+12/17 [tbl-dispersion]          
+13/17                           
+14/17 [fig-caja-horas]          
+15/17                           
+16/17 [fig-caja-productividad]  
+17/17                           
+output file: diagnostico_sectorial.knit.md
+
+
+[6/9] capitulos\diagnostico_territorial.qmd
+
+
+processing file: diagnostico_territorial.qmd
+1/3                  
+2/3 [tbl-territorial]
+3/3                  
+output file: diagnostico_territorial.knit.md
+
+
+[7/9] capitulos\problemas_potencialidades.qmd
+
+
+processing file: problemas_potencialidades.qmd
+1/3                       
+2/3 [tbl-cobertura-cruces]
+3/3                       
+output file: problemas_potencialidades.knit.md
+
+
+[8/9] capitulos\evidencia_correlacional.qmd
+
+
+processing file: evidencia_correlacional.qmd
+1/15                            
+2/15 [unnamed-chunk-1]          
+3/15                            
+4/15 [tbl-historica-general]    
+5/15                            
+6/15 [tbl-historica-ponderada]  
+7/15                            
+8/15 [fig-historica-dispersion] 
+9/15                            
+10/15 [tbl-historica-sector]     
+11/15                            
+12/15 [tbl-historica-sector-peso]
+13/15                            
+14/15 [tbl-historica-mineria]    
+15/15                            
+output file: evidencia_correlacional.knit.md
+
+
+[9/9] capitulos\referencias.qmd
+
+pandoc 
+  to: latex
+  output-file: index.tex
+  standalone: true
+  toc: true
+  number-sections: true
+  top-level-division: chapter
+  pdf-engine: pdflatex
+  variables:
+    graphics: true
+    tables: true
+  default-image-extension: pdf
+  toc-depth: 3
+  
+metadata
+  crossref:
+    chapters: true
+  documentclass: scrreprt
+  papersize: letter
+  classoption:
+    - DIV=11
+    - numbers=noendperiod
+  header-includes:
+    - \KOMAoption{captions}{tableheading}
+  block-headings: true
+  lang: es
+  bibliography:
+    - references.bib
+  csl: documentacion/apa.csl
+  editor: visual
+  fontfamily: lmodern
+  fontsize: 12pt
+  colorlinks: true
+  linkcolor: blue
+  urlcolor: blue
+  citecolor: blue
+  title: Horas de trabajo y productividad laboral en las empresas ecuatorianas
+  subtitle: Diagn├│stico territorial y sectorial con datos de ENESEM 2019
+  author:
+    - Jorge Reyes
+    - Homero Contento
+  date: '2026-10-31'
+  
+
+Rendering PDF
+running pdflatex - 1
+  This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+   restricted \write18 enabled.
+  entering extended mode
+  
+running pdflatex - 2
+  This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+   restricted \write18 enabled.
+  entering extended mode
+  
+
+Output created: _book\ENESEM-2019.pdf
+
+
+Pruebas focalizadas del Issue 4 | R version 4.6.1 (2026-06-24 ucrt) | 2026-12-02 00:34:28 -05 
+APROBADA | Bibliografía legible por Pandoc 
+APROBADA | Claves bibliográficas únicas 
+APROBADA | DOI de los seis estudios y del manual 
+APROBADA | Boletín oficial identificado 
+APROBADA | Correspondencia entre citas activas y fuentes verificadas 
+APROBADA | Cita, entrada y DOI en HTML pencavel2015 
+APROBADA | Cita, entrada y DOI en HTML collewet2017 
+APROBADA | Cita, entrada y DOI en HTML delmez2018 
+APROBADA | Cita, entrada y DOI en HTML camino2018 
+APROBADA | Cita, entrada y DOI en HTML campoverde2022 
+APROBADA | Cita, entrada y DOI en HTML pavcnik2002 
+APROBADA | Filas renderizadas tbl-estudios-centrales 6 
+APROBADA | Filas renderizadas tbl-fundamento-variables 7 
+APROBADA | Filas renderizadas tbl-afirmacion-evidencia 5 
+APROBADA | La pregunta y el estatus provisional figuran en la introducción renderizada 
+APROBADA | Archivo de correlaciones identificado 
+APROBADA | Libro PDF legible tras compilar 
+Resultado: 17 aprobadas, 0 fallidas. 

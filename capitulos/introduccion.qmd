@@ -1,53 +1,21 @@
 # Introducción
 
-## Contextualización del problema
+## Problema y pregunta
 
-La productividad laboral constituye un indicador fundamental del desempeño económico, dado que permite relacionar el valor generado por las actividades productivas con los recursos laborales utilizados.
+Dos empresas con la misma plantilla pueden utilizar cantidades distintas de trabajo. Una puede ampliar los turnos ante un pedido y otra repartir las mismas horas entre más personas. Las diferencias en empleo e intensidad horaria importan para interpretar el valor agregado. También importan los equipos disponibles, la actividad y los precios a los que cada empresa vende. Un aumento de las horas puede coincidir con mayor producción total y, a la vez, con menor producción por hora [@pencavel2015; @delmez2018].
 
-El tiempo de trabajo representa una dimensión relevante de esta relación. Aunque una mayor cantidad de horas puede incrementar la producción total, esto no implica necesariamente un aumento proporcional de la productividad laboral.
+**¿Cómo varía el valor agregado de 2019 entre las empresas medianas y grandes cubiertas por ENESEM que registran distinta intensidad horaria en noviembre, a empleo, capital inicial, sector y provincia comparables?** La unidad de observación es la empresa. Su promedio mensual de horas por ocupado puede reflejar cambios en turnos o en la proporción de personal a tiempo parcial. La jornada de cada trabajador queda fuera de observación.
 
-Desde la economía laboral, resulta pertinente estudiar si las diferencias en las horas trabajadas se relacionan con distintos niveles de productividad y si dicha asociación varía entre sectores económicos y territorios.
+## Antecedentes y contribución
 
-## Planteamiento del problema
+El INEC ya publicó el valor agregado por hora para el país y por sección de actividad [@inecboletin2019, gráfico de valor agregado por hora trabajada]. En Ecuador también se han estimado funciones de producción y productividad empresarial con información sobre empleo, activos, materias primas y tecnologías digitales [@camino2018; @campoverde2022]. Existe además un antecedente belga que distingue las horas por trabajador del número de trabajadores al estudiar el valor agregado [@delmez2018].
 
-Las empresas ecuatorianas presentan diferencias en su estructura productiva, intensidad de capital, actividad económica y utilización del trabajo.
+La pregunta abierta **respecto de esos antecedentes** es cuánto difiere el valor agregado anual entre empresas ecuatorianas observacionalmente comparables cuya intensidad de noviembre difiere. La contribución propuesta consiste en estudiar esa asociación en el corte empresarial de 2019 y comprobar cuánto depende de usar el mes observado o su aproximación anualizada. Mantener las mismas empresas en esa sensibilidad permite distinguir un cambio de medición de un cambio de composición. La revisión es selectiva y permite delimitar este aporte sin reclamar primacía nacional.
 
-Estas características pueden contribuir a que empresas con jornadas laborales similares registren niveles diferentes de valor agregado por persona ocupada.
+## Objetivos provisionales
 
-La literatura económica ha identificado que la relación entre horas de trabajo y rendimiento productivo puede ser no lineal. Asimismo, los mecanismos de fatiga y organización del trabajo pueden influir en el desempeño laboral [@pencavel2015; @collewet2017].
+1. Describir la intensidad horaria y la productividad aparente en las empresas observadas, indicando la muestra y la ponderación de cada descriptivo. La lectura provincial es exploratoria bajo las reglas de presentación del estudio.
+2. Examinar, una vez revisada la especificación, la asociación entre valor agregado anual e intensidad de noviembre, condicionada a empleo, capital inicial, sector y provincia.
+3. Comparar las intensidades mensual y anualizada sobre la muestra común, atendiendo a sus unidades y a los meses de operación que incorpora la segunda.
 
-El estudio propone comparar el valor agregado anual de empresas con distintas intensidades de trabajo en noviembre, considerando la escala de empleo, el capital inicial, el sector y la provincia. El VA por ocupado y el VA por hora se mantienen como indicadores descriptivos.
-
-## Pregunta de investigación
-
-¿Cómo se asocia el valor agregado de 2019 con las horas por ocupado de noviembre entre empresas de la ENESEM con empleo, capital inicial, sector y provincia comparables?
-
-## Objetivo general
-
-Describir la asociación empresarial entre intensidad horaria de noviembre y valor agregado anual, condicionada a insumos y características observables.
-
-## Objetivos específicos
-
-1.  Caracterizar las horas trabajadas y la productividad laboral de las empresas según su sector económico.
-
-2.  Examinar las diferencias territoriales en productividad y horas trabajadas entre las provincias del Ecuador.
-
-3.  Distinguir la asociación entre insumos y valor agregado empresarial de las correlaciones descriptivas entre cocientes de productividad e intensidad.
-
-## Justificación económica
-
-La investigación se enmarca en la economía laboral y en el estudio de la productividad empresarial.
-
-Su relevancia radica en que permite examinar el uso del tiempo de trabajo como recurso productivo y documentar diferencias de valor agregado por persona ocupada entre actividades económicas y territorios.
-
-La evidencia obtenida puede contribuir a la discusión sobre organización del trabajo, productividad y heterogeneidad empresarial en Ecuador.
-
-Sin embargo, debido al carácter transversal de los datos, el estudio no pretende identificar el efecto causal de una reducción de la jornada laboral.
-
-## Alcance
-
-El análisis se concentra en las empresas comprendidas en la cobertura de ENESEM 2019.
-
-Se desarrolla un diagnóstico descriptivo y correlacional a partir de información empresarial correspondiente a un único año.
-
-Las conclusiones deberán interpretarse considerando el diseño de la encuesta, las características de las empresas y las limitaciones de los indicadores utilizados.
+Una empresa con demanda alta puede ampliar turnos y generar mayor valor agregado durante el mismo ejercicio. Este corte transversal deja abierta la dirección de esa relación. La estimación del diseño B sigue pendiente. Las correlaciones entre cocientes con denominador común se conservan en el [archivo histórico](evidencia_correlacional.qmd). Las [definiciones de las variables](datos_variables.qmd) precisan la población y los períodos de cada medida.

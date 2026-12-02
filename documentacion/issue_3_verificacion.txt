@@ -1,0 +1,39 @@
+Extracto de la última ejecución correcta del Issue 3. Registro histórico, sin repetir las pruebas.
+2026-12-02 01:16:18 UTC R version 4.6.1 (2026-06-24 ucrt) 
+knitr 1.52 
+rmarkdown 2.32 
+ggplot2 4.0.3 
+tinytex 0.61 
+Quarto 1.10.19 
+APROBADA | Original y filas preservadas en su orden 
+APROBADA | General y rangos desde el CSV 
+APROBADA | Sensibilidad conjunta e insumo del gráfico 
+APROBADA | Pearson ponderado por momentos centrados 
+APROBADA | Muestras mineras y correlaciones 
+APROBADA | Tablas, barras y pares en Comercio 
+APROBADA | Tablas, barras y pares en Construcción 
+APROBADA | Tablas, barras y pares en Manufactura 
+APROBADA | Tablas, barras y pares en Minería 
+APROBADA | Tablas, barras y pares en Servicios 
+APROBADA | Balance por estimando 
+APROBADA | Conservación de las 29 empresas discrepantes 
+APROBADA | Criterios registrados para la muestra histórica 
+APROBADA | Conteos por celda sectorial 
+APROBADA | Conteos por celda territorial 
+APROBADA | Conteos por celda provincia_sector 
+Resultado datos: 16 aprobadas, 0 fallidas.
+APROBADA | Quarto acepta el inventario de la ejecución actual 
+APROBADA | Quarto bloquea una ejecución sin inventario 
+APROBADA | Quarto detecta un insumo alterado 
+APROBADA | Todos los capítulos HTML 
+APROBADA | Conteos históricos en narrativa y tabla HTML 
+APROBADA | Coeficientes del texto y de sus tablas HTML 
+APROBADA | Conteo original en la portada 
+APROBADA | Gráfico enlazado y reconstruido fig-horas-sector 
+APROBADA | Gráfico enlazado y reconstruido fig-productividad-sector 
+APROBADA | Gráfico enlazado y reconstruido fig-caja-horas 
+APROBADA | Gráfico enlazado y reconstruido fig-caja-productividad 
+APROBADA | Gráfico enlazado y reconstruido fig-historica-dispersion 
+APROBADA | Libro PDF generado por pdfLaTeX 
+Resultado libro: 13 aprobadas, 0 fallidas.
+FIN CORRECTO 

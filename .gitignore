@@ -1,7 +1,23 @@
-.Rproj.user
+# Sesiones, preferencias y credenciales locales
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
+.Renviron
+.Rprofile
+.env
+.env.local
 
+# Quarto y productos reconstruidos desde el CSV
 /.quarto/
+/_freeze/
+/_book/
+/datos/procesados/
 **/*.quarto_ipynb
+/_quarto_internal_scss_error.scss
+/Rplots.pdf
+*.tmp
+
+# Evidencia de máquina y listados de trabajo
+/documentacion/issue_3_ejecucion.txt
+/documentacion/local/
