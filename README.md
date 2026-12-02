@@ -1,52 +1,127 @@
 # Horas de trabajo y desempeño empresarial en Ecuador
 
-Investigación transversal con empresas medianas y grandes de las actividades cubiertas por la Encuesta Estructural Empresarial (ENESEM) 2019. La pregunta es cómo varía el valor agregado anual entre empresas con distinta intensidad horaria de noviembre, a empleo, capital inicial, sector y provincia comparables. La especificación empresarial está pendiente de revisión académica.
+Este repositorio contiene nuestro proyecto de investigación sobre la relación entre las horas de trabajo y el desempeño productivo de las empresas ecuatorianas, utilizando los datos de la Encuesta Estructural Empresarial (ENESEM) de 2019, publicada por el Instituto Nacional de Estadística y Censos (INEC).
 
-## Datos y estructura
+El estudio tiene un enfoque cuantitativo y transversal, con la empresa como unidad de análisis. Nos interesa conocer cómo se relaciona la intensidad horaria del trabajo con el valor agregado empresarial, considerando también el empleo, el capital y las diferencias entre sectores económicos y provincias.
 
-| Ruta | Contenido |
-|---|---|
-| `datos/originales/2019_estructural_empresarial_bdd.csv` | Microdatos públicos del Tomo I, incluidos como entrada. Cada fila corresponde a una empresa. |
-| `scripts/` | Preparación, diagnósticos, reconstrucción de correlaciones históricas y validadores. |
-| `index.qmd`, `capitulos/`, `_quarto.yml` | Fuentes y configuración del libro. `references.bib`, `custom.scss` y `documentacion/apa.csl` definen bibliografía y presentación. |
-| `documentacion/` | Diccionario, metadatos, ficha del INEC, dependencias y evidencia metodológica. |
-| `datos/procesados/`, `_book/` | Productos locales generados por el orquestador, incluidos tablas de muestras y celdas, HTML y PDF. |
+Actualmente estamos revisando la especificación econométrica del estudio. Los análisis anteriores se conservan como parte del proceso de investigación, pero no representan los resultados definitivos del nuevo enfoque empresarial.
 
-Una copia que incluya el CSV puede reconstruirse sin descargar otros microdatos. Si falta, obtener la **base de datos del Tomo I** en la página pública del INEC, extraer el CSV y conservar su nombre, codificación y separador original. El Tomo II y los tabulados son productos distintos. [ENESEM 2019, información estadística](https://www.ecuadorencifras.gob.ec/encuesta-estructural-empresarial-2019/)
+## Datos utilizados
 
-## Entorno y reconstrucción
+Trabajamos con los microdatos públicos del Tomo I de ENESEM 2019, que incluyen información económica y laboral de las empresas comprendidas en la encuesta.
 
-El [manifiesto de dependencias](documentacion/dependencias.tsv) registra las versiones verificadas de R, paquetes, Quarto, Pandoc y pdfLaTeX. Instalar R y Quarto, y una distribución LaTeX con pdfLaTeX, KOMA-Script, Latin Modern y soporte para español. El paquete R `tinytex` y la distribución TeX son componentes distintos. Para instalar los paquetes directos desde R:
+La base original se encuentra en:
 
-```r
-install.packages(c("knitr", "rmarkdown", "ggplot2", "tinytex", "jsonlite"))
+`datos/originales/2019_estructural_empresarial_bdd.csv`
+
+Los datos también pueden consultarse en la página oficial del INEC:
+
+[Encuesta Estructural Empresarial 2019](https://www.ecuadorencifras.gob.ec/encuesta-estructural-empresarial-2019/)
+
+Si se descarga nuevamente la base, debe conservarse el formato original del CSV, incluido su nombre, codificación y separador. Es importante utilizar el archivo correspondiente al Tomo I, ya que el Tomo II y los tabulados publicados son productos diferentes.
+
+## Organización del proyecto
+
+Los archivos están organizados de la siguiente manera:
+
+| Carpeta o archivo   | Contenido                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| `datos/originales/` | Base de datos original del INEC.                                                            |
+| `datos/procesados/` | Bases y tablas generadas mediante R.                                                        |
+| `scripts/`          | Código utilizado para preparar los datos, realizar los análisis y comprobar los resultados. |
+| `capitulos/`        | Capítulos de la investigación escritos en Quarto.                                           |
+| `index.qmd`         | Página inicial del libro.                                                                   |
+| `_quarto.yml`       | Configuración general del documento.                                                        |
+| `references.bib`    | Referencias bibliográficas utilizadas en el estudio.                                        |
+| `documentacion/`    | Metodología, diccionarios, dependencias y registros de validación.                          |
+| `_book/`            | Versión generada del libro en HTML y PDF.                                                   |
+
+Los archivos de `datos/procesados/` y `_book/` se generan localmente. No es necesario descargarlos desde GitHub para reconstruir el proyecto.
+
+## Cómo reproducir los resultados
+
+El procesamiento de los datos se realiza en **R**, mientras que el documento final se genera mediante **Quarto**.
+
+Para ejecutar el proyecto se necesita tener instalados R y Quarto. También se requiere una distribución de LaTeX compatible con pdfLaTeX, KOMA-Script, Latin Modern y español si se desea generar la versión PDF.
+
+Las versiones utilizadas durante las verificaciones están registradas en documentacion/dependencias.tsv.
+
+Los paquetes principales de R pueden instalarse con:
+
+```
+install.packages(c(
+  "knitr",
+  "rmarkdown",
+  "ggplot2",
+  "tinytex",
+  "jsonlite"
+))
 ```
 
-La instalación ordinaria usa las versiones disponibles en el repositorio de paquetes. Para contrastar un resultado histórico, consultar las versiones del manifiesto. Desde una terminal en la raíz del proyecto, con `Rscript`, `quarto` y `pdflatex` en el PATH, ejecutar:
+Estas instrucciones instalan las versiones disponibles actualmente. Para reproducir un entorno histórico específico, se deben consultar las versiones documentadas.
 
-```sh
+### Ejecutar el proyecto completo
+
+Desde una terminal situada en la carpeta principal del repositorio, ejecutar:
+
+```
 Rscript --vanilla scripts/00_reconstruir.R
 ```
 
-El comando parte del CSV en un directorio vacío, ejecuta las etapas 01–09, comprueba los productos y compila el libro en ambos formatos. Abrir `_book/index.html` o `_book/ENESEM-2019.pdf`. El registro completo permanece en `documentacion/issue_3_ejecucion.txt`. Las tablas enlazadas por los informes se crean en `datos/procesados/`.
+Este script parte de la base original y ejecuta los procedimientos de preparación, análisis y validación en el orden establecido.
 
-Si solo cambió el manuscrito y ya existen productos certificados, se puede recompilar el libro desde la misma raíz:
+También verifica los archivos necesarios y genera el libro en HTML y PDF.
 
-```sh
+Una vez finalizado el proceso, los documentos pueden encontrarse en:
+
+- `_book/index.html`
+- `_book/ENESEM-2019.pdf`
+
+### Volver a generar el libro
+
+Si únicamente se modificó el texto y los datos procesados siguen siendo válidos, puede actualizarse el documento utilizando:
+
+```
 quarto render . --to html --no-clean
 quarto render . --to pdf --no-clean
 ```
 
-El control previo verifica las huellas del CSV, los scripts de cálculo y los productos. Si difieren o falta el inventario, ejecutar el orquestador.
+Antes de compilar, el proyecto comprueba que los archivos utilizados correspondan a los resultados generados. Si los datos o los scripts de cálculo han cambiado, debe ejecutarse nuevamente el proceso completo.
 
-## Alcance y estado
+Las comprobaciones de reproducibilidad del Issue #3 se documentan en `documentacion/issue_3_metodologia.md`. El registro completo de ejecución se conserva localmente y el repositorio incluye un extracto de verificación sin rutas personales.
 
-| Issue | Estado |
-|---|---|
-| [1 · Indicadores](documentacion/issue_1_metodologia.md) | Técnicamente atendido. Pendiente de revisión académica. |
-| [2 · Diseño muestral](documentacion/issue_2_metodologia.md) | Técnicamente atendido. Pendiente de revisión académica. |
-| [3 · Reproducción](documentacion/issue_3_metodologia.md) | Técnicamente atendido. Pendiente de revisión académica. |
-| [4 · Literatura y contribución](https://github.com/JorgKings/horas-productividad-ecuador-ENESEM2019/issues/4) | Técnicamente atendido. Pendiente de revisión académica. |
-| [5 · Organización del repositorio](documentacion/issue_5_metodologia.md) | Inventario, documentación y validación locales completados. Las bajas de seguimiento están propuestas y requieren aprobación. |
+## Avances de la investigación
 
-Las horas anuales se estiman a partir de noviembre y los meses de operación. Su uso requiere que el mes represente la actividad del período. La elegibilidad cambia según el indicador. Los pesos finales describen la muestra expandida, pero faltan elementos para cuantificar la precisión de los cocientes territoriales. Las correlaciones históricas comparten un denominador de empleo. La evidencia transversal permite estudiar asociaciones empresariales y deja abierta su dirección causal.
+El proyecto ha pasado por una revisión metodológica a partir de las observaciones realizadas por nuestro profesor.
+
+Hasta el momento se han trabajado los siguientes aspectos:
+
+| Issue                                                                                                         | Trabajo realizado                                                                                   |
+| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| #1. Indicadores                                                                                               | Revisión de las horas trabajadas, el empleo y la construcción de los indicadores de productividad.  |
+| #2. Diseño muestral                                                                                           | Revisión de los factores de expansión y de las limitaciones de las comparaciones territoriales.     |
+| #3. Reproducibilidad                                                                                          | Reconstrucción de tablas, gráficos y resultados a partir de la base original.                       |
+| [#4. Literatura y contribución](https://github.com/JorgKings/horas-productividad-ecuador-ENESEM2019/issues/4) | Revisión de antecedentes científicos y delimitación del aporte de la investigación.                 |
+| #5. Organización del repositorio                                                                              | Documentación de la ejecución, dependencias y revisión de los archivos que deben mantenerse en Git. |
+
+Las revisiones técnicas se han realizado localmente. La aceptación definitiva de las observaciones corresponde a la revisión académica.
+
+## Consideraciones metodológicas
+
+Para interpretar los resultados es importante tener presentes algunas características de ENESEM 2019.
+
+Las horas anuales de trabajo se estiman a partir de las horas registradas en noviembre y los meses de operación de cada empresa. Esta metodología es utilizada por el INEC, pero supone que la intensidad del trabajo de noviembre es representativa de los meses considerados. Por ello, distinguimos entre las horas observadas en noviembre y las horas anualizadas.
+
+También es necesario considerar que no todas las empresas tienen información válida para cada indicador. Los criterios de inclusión se documentan según el análisis realizado, sin modificar la base original.
+
+En las comparaciones territoriales utilizamos los factores de expansión disponibles, aunque la información pública no permite estimar adecuadamente la precisión de todas las desagregaciones provinciales. Por esa razón, algunas comparaciones se presentan únicamente con fines descriptivos y exploratorios.
+
+Finalmente, los resultados de las correlaciones realizadas en versiones anteriores del proyecto permanecen identificados como análisis históricos. La nueva investigación busca estudiar asociaciones entre características empresariales, sin interpretar automáticamente estas relaciones como efectos causales.
+
+## Estado actual
+
+Hemos avanzado en la revisión de los indicadores, la preparación de los datos, la reproducibilidad de los resultados y la fundamentación teórica.
+
+La siguiente etapa consiste en definir y estimar el modelo econométrico empresarial, evaluar sus resultados y contrastarlos con los antecedentes científicos revisados.
+
+Este repositorio reúne tanto el trabajo desarrollado como las correcciones realizadas durante el proceso de investigación.
