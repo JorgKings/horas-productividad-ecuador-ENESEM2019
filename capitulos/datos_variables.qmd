@@ -2,6 +2,8 @@
 
 ## Unidad de observación y períodos
 
+La comparación exige distinguir **un flujo anual** (valor agregado), **dos mediciones de noviembre** (horas y empleo) y **una anualización** (horas del año estimadas por el INEC). No se interpretan como períodos intercambiables.
+
 El Tomo I de ENESEM 2019 reúne `r nrow(readRDS("datos/procesados/base_estudio.rds"))` empresas y `r ncol(read.csv2("datos/originales/2019_estructural_empresarial_bdd.csv", nrows = 0))` variables. Cada fila representa una empresa mediana o grande de las actividades cubiertas por la encuesta en Ecuador. El valor agregado corresponde al ejercicio 2019. El formulario mide el empleo y las horas del 1 al 30 de noviembre. El INEC aproxima las horas del año multiplicando las de noviembre por los meses de operación declarados en la sección C. Este procedimiento supone un volumen mensual de trabajo constante durante los meses activos. [Formulario, secciones C y 5](https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Encuesta_Estructural_Empresarial/2019/2019_ENESEM_Formulario.pdf) · [Ficha oficial 9, limitaciones técnicas](../documentacion/inec_ficha_9_2019.pdf)
 
 | Variable | Definición y unidad | Período y construcción | Fuente y limitación |
@@ -19,12 +21,14 @@ Fuentes del INEC: [Guía de la base](https://www.ecuadorencifras.gob.ec/document
 
 | Indicador empresarial | Fórmula | Interpretación en el estudio |
 |---|---|---|
-| Intensidad de noviembre | `v5174 / totalpeoc` | Horas del mes por ocupado del mismo mes. Explicativa propuesta para estudiar diferencias de valor agregado anual condicionado a empleo y capital. |
-| Horas anualizadas por ocupado de noviembre | `hanuales / totalpeoc` | Medida derivada por el estudio que combina duración de operación e intensidad mensual. Dividir por 52 produce un equivalente aritmético. |
+| Intensidad de noviembre | `v5174 / totalpeoc` | Horas del mes por ocupado del mismo mes. Comprobación secundaria en la misma muestra que el modelo anualizado. |
+| Horas anualizadas por ocupado de noviembre | `hanuales / totalpeoc` | Explicativa principal del modelo empresarial. Combina duración de operación e intensidad mensual. Dividir por 52 produce un equivalente aritmético. |
 | VA anual por ocupado de noviembre | `valag / totalpeoc` | Cociente de productividad aparente con fórmula oficial. Su lectura como producto por trabajador medio anual requiere estabilidad de la plantilla. |
 | VA anual por hora anualizada | `valag / hanuales` | Cociente de productividad aparente con fórmula oficial. Depende de la representatividad de las horas mensuales. |
 
-Para reproducir el indicador publicado del INEC se usan **cocientes de sumas expandidas**, con valor agregado y denominador positivos en la misma muestra para cada indicador. Para describir las empresas conservamos también el valor agregado cero o negativo siempre que el denominador sea positivo. Una media de cocientes individuales responde a otra pregunta. La intensidad mensual conserva los ceros registrados y la muestra principal propuesta exige actividad horaria positiva.
+Para reproducir el indicador publicado del INEC se usan **cocientes de sumas expandidas**, con valor agregado y denominador positivos en la misma muestra para cada indicador. Para describir las empresas conservamos también el valor agregado cero o negativo siempre que el denominador sea positivo. Una media de cocientes individuales responde a otra pregunta. La intensidad mensual conserva los ceros registrados y la muestra principal propuesta exige horas anualizadas y empleo positivos, VA finito y controles válidos.
+
+En particular, el valor agregado no es sinónimo de utilidad neta: es el saldo entre producción y consumos intermedios. Un nivel elevado por ocupado puede recoger precios, intensidad de capital y composición productiva, además del uso del trabajo. Por eso se habla de **productividad aparente**, no de eficiencia individual observada.
 
 ## Muestras empresariales
 
@@ -32,16 +36,19 @@ Para reproducir el indicador publicado del INEC se usan **cocientes de sumas exp
 #| label: tbl-tratamiento
 #| tbl-cap: "Empresas con información utilizable por indicador"
 #| echo: false
+source("scripts/presentacion_libro.R", encoding = "UTF-8")
 b <- readRDS("datos/procesados/base_estudio.rds")
 n <- c(nrow(b), sum(is.finite(b$horas_nov_por_ocupado_nov)),
        sum(is.finite(b$horas_anualizadas_por_ocupado_nov)),
        sum(is.finite(b$va_anual_por_ocupado_nov)), sum(b$muestra_valagh),
        sum(b$muestra_b_noviembre))
-knitr::kable(data.frame(
+tabla_libro(data.frame(
   Concepto = c("Registros originales", "Intensidad de noviembre, admite cero",
                "Intensidad anualizada positiva", "VA por ocupado de noviembre",
-               "VA por hora anualizada", "Diseño B con controles"),
-  Empresas = n, Fuera = nrow(b) - n))
+               "VA por hora anualizada", "Noviembre con controles, muestra alternativa ampliada"),
+  Empresas = n, Fuera = nrow(b) - n), align = c("l", "r", "r"))
 ```
 
-El diseño es transversal. Una empresa con empleo u horas atípicas en noviembre puede tener valor agregado positivo en el año. El análisis conserva su fila y determina la elegibilidad por indicador. Las correlaciones históricas entre cocientes comparten el denominador de empleo. La auditoría documenta esta identidad, los casos excepcionales y el alcance de la propuesta empresarial. [Informe metodológico del Issue 1](../documentacion/issue_1_metodologia.md)
+Las filas de la tabla corresponden a muestras que se superponen; no deben sumarse. Las exclusiones son de cada cálculo, no eliminaciones de los microdatos originales. En esta edición, `r sum(b$muestra_b_noviembre & is.finite(b$horas_anualizadas_por_ocupado_nov))` empresas cumplen los criterios del modelo anualizado y también admiten la comparación con noviembre. La última fila de la tabla amplía el análisis mensual a las empresas con horas positivas en noviembre y cero anual.
+
+El diseño es transversal. Una empresa con empleo u horas atípicas en noviembre puede haber generado valor agregado durante el año. El análisis conserva su fila y determina la elegibilidad por indicador. La auditoría documenta las identidades contables, las excepciones de anualización y los criterios de elegibilidad en el [informe metodológico del Issue 1](../documentacion/issue_1_metodologia.md).

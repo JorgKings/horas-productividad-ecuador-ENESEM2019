@@ -23,7 +23,7 @@ auditar <- function() {
   esenciales <- c(csv, "references.bib", "_quarto.yml", "index.qmd", "custom.scss",
     list.files("capitulos", "[.]qmd$", full.names = TRUE), list.files("scripts", "^0[0-9]_.*[.]R$", full.names = TRUE),
     "scripts/celdas_2019.R", "scripts/muestras_historicas.R", "scripts/verificar_insumos_libro.R",
-    "scripts/validar_issue_3.R", "documentacion/apa.csl", "documentacion/inec_ficha_9_2019.pdf",
+    "scripts/preparar_insumos_libro.R", "scripts/presentacion_libro.R", "scripts/validar_issue_3.R", "documentacion/apa.csl", "documentacion/inec_ficha_9_2019.pdf",
     "documentacion/issue_1_metodologia.md", "documentacion/issue_2_metodologia.md",
     "documentacion/Diccionario de Datos Tomo I.ods", "documentacion/Perfil de Metadatos Tomo I.ods")
   indice <- git("rev-parse", "--git-path", "index")

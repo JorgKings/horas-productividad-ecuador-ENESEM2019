@@ -2,7 +2,7 @@
 project:
   type: book
   execute-dir: project
-  pre-render: scripts/verificar_insumos_libro.R
+  pre-render: scripts/preparar_insumos_libro.R
   resources:
     - documentacion/issue_1_metodologia.md
     - documentacion/issue_2_metodologia.md
@@ -62,9 +62,13 @@ format:
     fontfamily: lmodern
     fontsize: 12pt
     latex-auto-install: false
+    fig-pos: H
     include-in-header:
       text: |
         \linespread{1.5}
+        \usepackage{etoolbox}
+        \AtBeginEnvironment{longtable}{\small\linespread{1.08}\selectfont\setlength{\tabcolsep}{4pt}}
+        \AtBeginEnvironment{tabular}{\small\linespread{1.08}\selectfont\setlength{\tabcolsep}{4pt}}
 
     colorlinks: true
     linkcolor: "blue"

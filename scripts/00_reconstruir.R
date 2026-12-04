@@ -23,7 +23,8 @@ reconstruir <- function() {
     r <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
     Sys.setenv(QUARTO_R = r, R_PROFILE_USER = tempfile(), R_ENVIRON_USER = tempfile())
     fuentes <- c(entrada, etapas, "scripts/muestras_historicas.R", "scripts/celdas_2019.R",
-      "scripts/validar_issue_3.R", "scripts/verificar_insumos_libro.R",
+      "scripts/validar_issue_3.R", "scripts/verificar_insumos_libro.R", "scripts/preparar_insumos_libro.R",
+      "scripts/presentacion_libro.R",
       "_quarto.yml", "index.qmd", "references.bib", "custom.scss",
       list.files("capitulos", "[.]qmd$", full.names = TRUE), "documentacion/apa.csl",
       "documentacion/inec_ficha_9_2019.pdf", "documentacion/issue_1_metodologia.md",
@@ -54,9 +55,8 @@ reconstruir <- function() {
       if (file.exists(salida)) file.append(log, salida)
       if (estado != 0) stop("Código ", estado, " en ", paste(args, collapse = " "))
     }
-    for (a in etapas) ejecutar(r, c("--vanilla", shQuote(a)))
-    ejecutar(r, c("--vanilla", "scripts/validar_issue_3.R", "datos"))
-    ejecutar(r, c("--vanilla", "scripts/verificar_insumos_libro.R", "--registrar"))
+    ejecutar(r, c("--vanilla", "scripts/preparar_insumos_libro.R"))
+    if (!file.append(log, "datos/procesados/preparacion_libro.log")) stop("Error al guardar el registro de datos")
     for (formato in c("html", "pdf"))
       ejecutar(quarto, c("render", ".", "--to", formato, "--no-clean"))
     ejecutar(r, c("--vanilla", "scripts/validar_issue_3.R", "libro"))

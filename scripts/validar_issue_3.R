@@ -82,7 +82,9 @@ if (modo == "datos") {
   print(sessionInfo())
 } else {
   pre_render <- normalizePath("scripts/verificar_insumos_libro.R")
-  source(pre_render, local = new.env(), encoding = "UTF-8")
+  control <- new.env()
+  source(pre_render, local = control, encoding = "UTF-8")
+  control$verificar_insumos()
   verificar("Quarto acepta el inventario de la ejecución actual", TRUE)
   probar_bloqueo <- function() {
     raiz <- getwd()
@@ -91,15 +93,17 @@ if (modo == "datos") {
     setwd(carpeta)
     on.exit(setwd(raiz))
     bloqueado <- function(mensaje) tryCatch({
-      source(pre_render, local = new.env(), encoding = "UTF-8")
+      control$verificar_insumos()
       FALSE
     }, error = function(e) grepl(mensaje, conditionMessage(e), fixed = TRUE))
     verificar("Quarto bloquea una ejecución sin inventario", bloqueado("Faltan los resultados"))
     dir.create("datos/procesados", recursive = TRUE)
-    writeLines("primera versión", "prueba")
-    write.csv(data.frame(archivo = "prueba", md5 = unname(tools::md5sum("prueba"))),
-              "datos/procesados/huellas_libro.csv", row.names = FALSE)
-    writeLines("cambio posterior", "prueba")
+    for (dir in unique(dirname(control$archivos))) dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+    for (archivo in control$archivos) writeLines("original", archivo)
+    write.csv(data.frame(archivo = control$archivos, md5 = unname(tools::md5sum(control$archivos))),
+              control$ruta_huellas, row.names = FALSE)
+    control$verificar_insumos()
+    writeLines("cambio posterior", control$original)
     verificar("Quarto detecta un insumo alterado", bloqueado("Cambió una fuente"))
   }
   probar_bloqueo()

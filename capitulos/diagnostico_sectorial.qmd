@@ -5,15 +5,7 @@
 
 ## Objetivo y alcance
 
-**Caracterizar las horas trabajadas y la productividad laboral de las empresas según su sector económico.**
-
-El análisis examina cinco sectores económicos: comercio, construcción, manufactura, minería y servicios. Para ello, se utilizan los microdatos procesados de la Encuesta Estructural Empresarial (ENESEM) 2019, elaborada por el Instituto Nacional de Estadística y Censos (INEC) del Ecuador.
-
-La productividad laboral se mide mediante el valor agregado por persona ocupada, expresado en dólares estadounidenses. La intensidad del trabajo se aproxima mediante las horas anuales trabajadas por persona ocupada.
-
-El diagnóstico permite identificar diferencias sectoriales, examinar la distribución de los indicadores entre empresas y reconocer posibles problemas y potencialidades productivas.
-
-## Preparación de los datos
+Este capítulo desarrolla el primer objetivo: caracterizar la intensidad horaria y la productividad aparente de las empresas según su sector económico. Compara cinco sectores mediante dos cocientes que comparten denominador: las horas anualizadas y el valor agregado anual por persona ocupada en noviembre. Primero se describe la composición de la muestra y después se distingue el indicador agregado de cada sector de la distribución entre sus empresas, lo que permite reconocer diferencias de escala y composición sin atribuirlas automáticamente a las horas.
 
 ```{r}
 #| label: preparar-datos-sectorial
@@ -26,6 +18,7 @@ if (!requireNamespace("ggplot2", quietly = TRUE)) {
 }
 
 library(ggplot2)
+source("scripts/presentacion_libro.R", encoding = "UTF-8")
 
 # Cargar base procesada
 ruta_base <- "datos/procesados/base_estudio.rds"
@@ -92,16 +85,8 @@ base_1$productividad_por_trabajador <-
   base_1$valor_agregado /
   base_1$personal_ocupado
 
-# Formato numerico español
-num_es <- function(x, decimales = 1) {
-  formatC(
-    x,
-    format = "f",
-    digits = decimales,
-    big.mark = ".",
-    decimal.mark = ","
-  )
-}
+# Formato numérico español reutilizando la utilidad común del libro
+num_es <- numero_libro
 
 etiquetas_es <- function(x) {
   format(
@@ -138,11 +123,11 @@ tabla_1 <- data.frame(
     as.integer(frecuencias) / nrow(base_1)
 )
 
-knitr::kable(
+tabla_libro(
   data.frame(
     "Sector económico" = tabla_1$Sector,
     "Empresas" = tabla_1$Empresas,
-    "Porcentaje de la muestra (%)" =
+    "Muestra (%)" =
       num_es(tabla_1$Porcentaje, 2),
     check.names = FALSE
   ),
@@ -154,7 +139,7 @@ El comercio concentra `r tabla_1$Empresas[tabla_1$Sector == "Comercio"]` empresa
 
 Le siguen los servicios, con una participación del `r num_es(tabla_1$Porcentaje[tabla_1$Sector == "Servicios"], 1)` %, mientras que la minería presenta la menor participación en el número de empresas observadas.
 
-Esta distribución refleja diferencias en la composición sectorial de la muestra y resulta relevante para interpretar los indicadores productivos.
+Comercio y servicios reúnen conjuntamente el `r num_es(sum(tabla_1$Porcentaje[tabla_1$Sector %in% c("Comercio", "Servicios")]), 1)` % de las observaciones válidas. Esa concentración describe la composición por número de empresas; no implica que ambos sectores generen la misma proporción del valor agregado o del empleo.
 
 **Nota:** los porcentajes corresponden a las empresas observadas en la muestra y no representan participaciones expandidas del universo empresarial.
 
@@ -194,20 +179,20 @@ Los indicadores se calculan mediante cocientes entre totales ponderados, evitand
 #| echo: false
 #| warning: false
 #| message: false
-#| tbl-cap: "Horas anuales por trabajador y productividad laboral agregada según sector, ENESEM 2019"
+#| tbl-cap: "Horas anualizadas y VA anual por ocupado de noviembre según sector, ENESEM 2019"
 
 celdas_sector <- readRDS("datos/procesados/diagnostico_sectorial_2019.rds")
 tabla_2 <- data.frame(Sector = celdas_sector$Sector, Empresas = celdas_sector$Empresas_muestra,
                       Horas = celdas_sector$Horas_por_trabajador,
                       Productividad = celdas_sector$Productividad_USD)
 
-knitr::kable(
+tabla_libro(
   data.frame(
     "Sector económico" = tabla_2$Sector,
     "Empresas" = tabla_2$Empresas,
-    "Horas anuales por trabajador" =
+    "Horas/ocupado" =
       num_es(tabla_2$Horas, 1),
-    "Productividad (USD/trabajador)" =
+    "VA/ocupado (USD)" =
       num_es(tabla_2$Productividad, 2),
     check.names = FALSE
   ),
@@ -215,13 +200,9 @@ knitr::kable(
 )
 ```
 
-La minería registra la mayor productividad agregada, con USD `r num_es(tabla_2$Productividad[tabla_2$Sector == "Minería"], 2)` por trabajador, y también presenta el indicador más elevado de horas anuales por persona ocupada.
+**Unidades:** horas anualizadas y VA anual por ocupado de noviembre. Ambos cocientes utilizan las mismas empresas elegibles de la @tbl-indicadores y el empleo expandido como denominador.
 
-En contraste, los servicios registran la menor cantidad de horas trabajadas, con `r num_es(tabla_2$Horas[tabla_2$Sector == "Servicios"], 1)` horas anuales por trabajador.
-
-Estas diferencias muestran que los niveles de productividad sectorial no siguen una relación uniforme con la cantidad de horas trabajadas.
-
-No obstante, las diferencias de valor agregado por trabajador pueden responder también a factores como la intensidad de capital, la tecnología, la organización empresarial y la composición de las actividades productivas.
+La minería registra USD `r num_es(tabla_2$Productividad[tabla_2$Sector == "Minería"], 2)` por ocupado, aproximadamente **`r num_es(tabla_2$Productividad[tabla_2$Sector == "Minería"] / tabla_2$Productividad[tabla_2$Sector == "Servicios"], 1)` veces** el indicador de servicios. En cambio, sus horas por ocupado son solo un **`r num_es(100 * (tabla_2$Horas[tabla_2$Sector == "Minería"] / tabla_2$Horas[tabla_2$Sector == "Servicios"] - 1), 1)` %** superiores. Esta comparación no identifica un efecto de las horas: minería y servicios difieren también en capital, escala, precios y mezcla de actividades.
 
 ### Consideración metodológica sobre las horas anuales
 
@@ -233,103 +214,61 @@ Por tanto, **las horas anuales por persona ocupada se interpretan como un indica
 
 ## Comparación gráfica de las horas trabajadas
 
-El siguiente gráfico permite visualizar las diferencias en el tiempo de trabajo entre sectores económicos.
+La distancia vertical se lee desde cero. Las etiquetas indican el cociente sectorial de horas anualizadas por ocupado de noviembre.
 
 ```{r}
 #| label: fig-horas-sector
 #| echo: false
-#| warning: false
-#| message: false
-#| fig-cap: "Horas anuales por trabajador según sector económico, ENESEM 2019"
-#| fig-width: 8
-#| fig-height: 4.5
+#| fig-cap: "Horas anualizadas por ocupado de noviembre en los cinco sectores, 2019"
+#| fig-width: 7
+#| fig-height: 4
 
-ggplot(
-  tabla_2,
-  aes(
-    x = Sector,
-    y = Horas,
-    fill = Sector
-  )
-) +
-  geom_col(width = 0.7) +
-  scale_y_continuous(
-    labels = etiquetas_es,
-    expand = expansion(mult = c(0, 0.1))
-  ) +
-  labs(
-    x = "Sector económico",
-    y = "Horas anuales por trabajador"
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    legend.position = "none",
-    axis.text.x = element_text(
-      angle = 25,
-      hjust = 1
-    )
-  )
+barras_sector <- function(datos, variable, unidad, decimales) {
+  ggplot(datos, aes(x = Sector, y = .data[[variable]])) +
+    geom_col(width = 0.66, fill = "#276578") +
+    geom_text(aes(label = num_es(.data[[variable]], decimales)), vjust = -0.45, size = 3.6) +
+    scale_y_continuous(labels = etiquetas_es, expand = expansion(mult = c(0, 0.15))) +
+    labs(x = NULL, y = unidad) +
+    theme_minimal(base_size = 12) +
+    theme(panel.grid.major.x = element_blank())
+}
+barras_sector(tabla_2, "Horas", "Horas anualizadas por ocupado", 1)
 ```
 
-Las horas anuales por trabajador presentan valores relativamente cercanos entre los cinco sectores.
+Entre minería y servicios, los sectores con mayor y menor intensidad, la diferencia es de **`r num_es(diff(range(tabla_2$Horas)), 1)` horas anualizadas por ocupado**. Las etiquetas permiten leer esta diferencia sin exagerarla mediante un eje truncado. La relativa proximidad de los agregados no significa que todas las empresas de un sector tengan horarios semejantes; esa dispersión se examina en los diagramas de caja.
 
-La minería registra el valor más elevado, mientras que los servicios presentan el menor, con una diferencia de `r num_es(max(tabla_2$Horas) - min(tabla_2$Horas), 1)` horas al año.
-
-Esta comparación describe diferencias sectoriales en la utilización del tiempo de trabajo, sin establecer sus causas.
-
-## Comparación gráfica de la productividad laboral
-
-El valor agregado por persona ocupada permite examinar las diferencias en la productividad agregada entre sectores.
+## Comparación gráfica de la productividad aparente
 
 ```{r}
 #| label: fig-productividad-sector
 #| echo: false
-#| warning: false
-#| message: false
-#| fig-cap: "Valor agregado por trabajador según sector económico, ENESEM 2019"
-#| fig-width: 8
-#| fig-height: 4.5
+#| fig-cap: "Valor agregado anual por ocupado de noviembre en los cinco sectores (USD), 2019"
+#| fig-width: 7
+#| fig-height: 4
 
-ggplot(
-  tabla_2,
-  aes(
-    x = Sector,
-    y = Productividad,
-    fill = Sector
-  )
-) +
-  geom_col(width = 0.7) +
-  scale_y_continuous(
-    labels = etiquetas_es,
-    expand = expansion(mult = c(0, 0.1))
-  ) +
-  labs(
-    x = "Sector económico",
-    y = "Valor agregado por trabajador (USD)"
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    legend.position = "none",
-    axis.text.x = element_text(
-      angle = 25,
-      hjust = 1
-    )
-  )
+barras_sector(tabla_2, "Productividad", "VA anual por ocupado (USD)", 0)
 ```
 
-La productividad agregada de la minería destaca considerablemente frente a los demás sectores económicos.
+La minería registra USD `r num_es(tabla_2$Productividad[tabla_2$Sector == "Minería"], 0)` por ocupado. En la escala del conjunto resulta difícil distinguir los otros cuatro sectores. La @fig-productividad-no-minera amplía ese detalle con un eje propio que también parte de cero. Cada barra conserva el valor de la figura anterior.
 
-Comercio, construcción, manufactura y servicios registran niveles mucho más próximos entre sí.
+```{r}
+#| label: fig-productividad-no-minera
+#| echo: false
+#| fig-cap: "Comparación parcial de los cuatro sectores no mineros. Valor agregado anual por ocupado de noviembre (USD), con escala propia"
+#| fig-width: 7
+#| fig-height: 3.7
 
-La marcada diferencia de productividad minera puede estar relacionada con la intensidad de capital, la escala de operaciones y las características específicas de la actividad económica.
+barras_sector(subset(tabla_2, Sector != "Minería"), "Productividad",
+              "VA anual por ocupado (USD)", 0)
+```
 
-Por consiguiente, una mayor productividad agregada no implica necesariamente una mayor eficiencia individual de los trabajadores.
+Entre los sectores no mineros, la diferencia entre el máximo y el mínimo es de USD `r num_es(diff(range(tabla_2$Productividad[tabla_2$Sector != "Minería"])), 2)` por ocupado. En ninguno de los casos un VA elevado acredita por sí solo mayor eficiencia individual, pues refleja también los equipos disponibles, los precios y la actividad de las empresas.
 
 ## Distribución de los indicadores entre empresas
 
 Los indicadores agregados permiten caracterizar el desempeño sectorial, pero no muestran completamente las diferencias existentes entre las empresas de una misma actividad económica.
 
-Para complementar el diagnóstico se calculan la mediana, la desviación estándar y los percentiles 25 y 75 de las horas trabajadas y de la productividad laboral individual.
+Se presentan por separado las horas y el VA por ocupado para no mezclar unidades en una tabla ancha. **P25** y **P75** delimitan la mitad central de las empresas; **DE** es la desviación estándar y resulta sensible a valores extremos.
 
 A diferencia de los indicadores agregados anteriores, estas estadísticas describen las observaciones empresariales de la muestra **sin aplicar ponderaciones**.
 
@@ -340,7 +279,7 @@ Por ello, la mediana representa una empresa típica de la muestra y no debe conf
 #| echo: false
 #| warning: false
 #| message: false
-#| tbl-cap: "Mediana, desviación estándar y cuartiles de horas y productividad laboral por sector, ENESEM 2019"
+#| tbl-cap: "Distribución empresarial de horas anualizadas por ocupado: estadísticas sin ponderar"
 
 tabla_3 <- do.call(
   rbind,
@@ -413,45 +352,39 @@ sector_dispersion_productividad <-
     )
   ]
 
-knitr::kable(
-  data.frame(
-    Sector = tabla_3$Sector,
-    Indicador = tabla_3$Indicador,
-    Mediana = num_es(tabla_3$Mediana, 1),
-
-    "Desviación estándar" =
-      num_es(tabla_3$Desviacion, 1),
-
-    "Percentil 25" =
-      num_es(tabla_3$P25, 1),
-
-    "Percentil 75" =
-      num_es(tabla_3$P75, 1),
-
-    check.names = FALSE
-  ),
-  align = c("l", "l", "r", "r", "r", "r")
-)
+mostrar_dispersion <- function(filas) {
+  z <- tabla_3[filas, ]
+  tabla_libro(data.frame(Sector = z$Sector, Mediana = num_es(z$Mediana, 1),
+    DE = num_es(z$Desviacion, 1), P25 = num_es(z$P25, 1),
+    P75 = num_es(z$P75, 1)), align = c("l", "r", "r", "r", "r"))
+}
+mostrar_dispersion(filas_horas)
 ```
 
-Las medianas y los percentiles permiten identificar diferencias importantes entre las empresas de un mismo sector económico.
+```{r}
+#| label: tbl-dispersion-productividad
+#| echo: false
+#| tbl-cap: "Distribución empresarial de VA anual por ocupado (USD): estadísticas sin ponderar"
+
+mostrar_dispersion(filas_productividad)
+```
 
 En minería, la mediana de productividad es de USD `r num_es(tabla_3$Mediana[tabla_3$Sector == "Minería" & tabla_3$Indicador == "Productividad (USD)"], 1)` por trabajador, un valor considerablemente inferior al indicador agregado sectorial.
 
-Esta diferencia requiere una interpretación cuidadosa, dado que la mediana empresarial y la productividad calculada mediante totales ponderados representan medidas estadísticas distintas.
+La mediana asigna el mismo peso a cada empresa al ordenar sus cocientes; el indicador agregado relaciona el VA total expandido con el empleo total expandido. Por ello, el segundo incorpora la estructura de empleo y expansión, y no representa a la empresa situada en el centro de la distribución. Su diferencia **no demuestra por sí sola** que unas pocas empresas expliquen todo el resultado: para afirmarlo habría que cuantificar sus contribuciones.
 
-La desviación estándar complementa el análisis, aunque puede verse afectada por observaciones extremas, particularmente en actividades con empresas de gran escala.
+La elevada DE del VA por ocupado en algunos sectores alerta sobre colas amplias. Los cuartiles complementan esa medida al describir la dispersión central sin depender directamente de los valores más extremos.
 
 ## Distribución de las horas trabajadas
 
-Los diagramas de caja permiten examinar la dispersión, los valores centrales y las diferencias entre empresas de un mismo sector.
+En cada diagrama, la línea de la caja es la **mediana** y sus bordes son P25 y P75. Los bigotes se extienden hasta las observaciones dentro de 1,5 veces el rango intercuartílico desde esos bordes; no son intervalos de confianza. Los puntos atípicos no se dibujan para facilitar la lectura, pero se conservan en los cálculos.
 
 ```{r}
 #| label: fig-caja-horas
 #| echo: false
 #| warning: false
 #| message: false
-#| fig-cap: "Distribución de horas anuales por trabajador según sector económico, ENESEM 2019"
+#| fig-cap: "Horas anualizadas por ocupado de noviembre. Distribución empresarial por sector (ventana P1–P99)"
 #| fig-width: 8
 #| fig-height: 4.7
 
@@ -477,7 +410,7 @@ ggplot(
   ) +
   labs(
     x = "Sector económico",
-    y = "Horas anuales por trabajador"
+    y = "Horas anualizadas\npor ocupado de noviembre"
   ) +
   theme_minimal(base_size = 12) +
   theme(
@@ -489,13 +422,7 @@ ggplot(
   )
 ```
 
-El diagrama permite observar que existen diferencias en la distribución de las horas anuales trabajadas entre las empresas de cada sector.
-
-El sector `r sector_dispersion_horas` presenta la mayor amplitud entre los percentiles 25 y 75, lo que refleja una mayor dispersión central de las horas registradas por persona ocupada.
-
-La visualización se limita al intervalo comprendido entre los percentiles globales 1 y 99 para facilitar su lectura.
-
-Esta limitación es exclusivamente gráfica y no representa una eliminación de observaciones de los cálculos.
+`r sector_dispersion_horas` presenta la mayor distancia entre P25 y P75. La superposición de las cajas muestra que la pertenencia sectorial no determina un único nivel de horas para sus empresas. La ventana global P1–P99 limita exclusivamente la visualización: puede cortar bigotes y no equivale a eliminar filas.
 
 ## Distribución de la productividad laboral
 
@@ -508,7 +435,7 @@ Para examinar esta heterogeneidad, se utiliza un segundo diagrama de caja.
 #| echo: false
 #| warning: false
 #| message: false
-#| fig-cap: "Distribución de productividad laboral por empresa y sector, ENESEM 2019"
+#| fig-cap: "Valor agregado por ocupado de noviembre (USD). Distribución empresarial por sector (ventana P1–P95)"
 #| fig-width: 8
 #| fig-height: 4.7
 
@@ -536,7 +463,7 @@ ggplot(
   ) +
   labs(
     x = "Sector económico",
-    y = "Valor agregado por trabajador (USD)"
+    y = "VA anual por ocupado\nde noviembre (USD)"
   ) +
   theme_minimal(base_size = 12) +
   theme(
@@ -548,30 +475,14 @@ ggplot(
   )
 ```
 
-La distribución de la productividad muestra diferencias entre empresas, incluso dentro de una misma actividad económica.
-
-El sector `r sector_dispersion_productividad` registra el mayor rango intercuartílico de productividad laboral.
-
-Estas diferencias permiten comprender por qué los indicadores agregados pueden apartarse considerablemente de los valores observados en una empresa típica.
-
-Asimismo, reflejan la importancia de considerar la heterogeneidad empresarial antes de formular conclusiones generales sobre la productividad de cada sector.
+`r sector_dispersion_productividad` registra el mayor rango intercuartílico de VA por ocupado. La dispersión dentro de los sectores y la superposición entre sus distribuciones advierten que sus agregados no describen a todas las empresas por igual. Esta heterogeneidad motiva comparar características empresariales —como empleo y capital— en lugar de atribuir las diferencias únicamente al tiempo trabajado.
 
 **Nota:** el gráfico utiliza una ventana visual comprendida entre los percentiles globales 1 y 95 para facilitar la comparación. Esta decisión no elimina registros ni modifica los resultados calculados. Los valores negativos o iguales a cero de productividad se conservaron cuando cumplían los criterios de validez definidos.
 
 ## Síntesis del diagnóstico sectorial
 
-En la muestra analítica de ENESEM 2019, los cocientes descriptivos de horas anualizadas y valor agregado por ocupado difieren entre sectores.
+El diagnóstico aporta tres resultados descriptivos: **la separación relativa de VA por ocupado entre minería y servicios supera ampliamente su diferencia horaria relativa; el agregado minero se aparta de su mediana empresarial; y existe dispersión dentro de cada sector**. Son aspectos distintos de composición y distribución, no pruebas de un efecto horario.
 
-La minería presenta el mayor nivel agregado de valor agregado por persona ocupada, mientras que las actividades de comercio, construcción, manufactura y servicios registran valores considerablemente inferiores.
-
-Sin embargo, las diferencias de productividad entre sectores no siguen una correspondencia uniforme con las horas trabajadas.
-
-Adicionalmente, el análisis de las distribuciones individuales evidencia una heterogeneidad importante dentro de cada sector, particularmente en los indicadores de productividad.
-
-La comparación territorial se limita a los descriptivos exploratorios que cumplen la regla de presentación. Los cruces provincia-sector se usan para describir cobertura.
-
-En términos metodológicos, las comparaciones presentadas son descriptivas y no permiten atribuir las diferencias de productividad exclusivamente a la duración del tiempo de trabajo.
-
-Tampoco constituyen evidencia causal de que aumentar o reducir las horas laborales produzca cambios en el valor agregado generado por las empresas.
+El [diagnóstico territorial](diagnostico_territorial.qmd) aplica la regla de presentación provincial y el capítulo de [cobertura de los cruces provincia-sector](problemas_potencialidades.qmd) muestra dónde hay observaciones disponibles. Las inferencias sobre cambios de jornada quedan fuera del alcance de estos cocientes transversales.
 
 *Fuente de las tablas y gráficos: Elaboración propia a partir de los microdatos de ENESEM 2019, Instituto Nacional de Estadística y Censos (INEC), Ecuador.*

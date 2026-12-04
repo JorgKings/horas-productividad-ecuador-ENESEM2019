@@ -271,3 +271,26 @@ APROBADA | La pregunta y el estatus provisional figuran en la introducción rend
 APROBADA | Archivo de correlaciones identificado 
 APROBADA | Libro PDF legible tras compilar 
 Resultado: 17 aprobadas, 0 fallidas. 
+
+Pruebas focalizadas del Issue 4 | R version 4.6.1 (2026-06-24 ucrt) | 2026-12-04 00:31:10 -05 
+APROBADA | Bibliografía legible por Pandoc 
+
+Pruebas focalizadas del Issue 4 | R version 4.6.1 (2026-06-24 ucrt) | 2026-12-04 00:32:51 -05 
+APROBADA | Bibliografía legible por Pandoc 
+APROBADA | Claves bibliográficas únicas 
+APROBADA | DOI de los seis estudios y del manual 
+APROBADA | Boletín oficial identificado 
+APROBADA | Correspondencia entre citas activas y fuentes verificadas 
+APROBADA | Cita, entrada y DOI en HTML pencavel2015 
+APROBADA | Cita, entrada y DOI en HTML collewet2017 
+APROBADA | Cita, entrada y DOI en HTML delmez2018 
+APROBADA | Cita, entrada y DOI en HTML camino2018 
+APROBADA | Cita, entrada y DOI en HTML campoverde2022 
+APROBADA | Cita, entrada y DOI en HTML pavcnik2002 
+APROBADA | Filas renderizadas tbl-estudios-centrales 6 
+APROBADA | Filas renderizadas tbl-fundamento-variables 7 
+APROBADA | Filas renderizadas tbl-afirmacion-evidencia 5 
+APROBADA | La pregunta y el estatus provisional figuran en la introducción renderizada 
+APROBADA | Archivo de correlaciones identificado 
+APROBADA | Libro PDF legible tras compilar 
+Resultado: 17 aprobadas, 0 fallidas. 

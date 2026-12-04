@@ -1,6 +1,6 @@
 # Archivo histórico de correlaciones
 
-Este capítulo reconstruye la asociación entre horas anualizadas por ocupado de noviembre y valor agregado anual por ese mismo ocupado. El denominador compartido puede inducir correlación mecánica. Las tablas describen el ejercicio histórico. La especificación empresarial B sigue pendiente de revisión y estimación.
+Este capítulo conserva el ejercicio histórico entre horas anualizadas por ocupado de noviembre y VA anual por ese mismo ocupado. Las tablas describen asociaciones sin controles empresariales; ambos indicadores comparten empleo como denominador. La especificación empresarial B sigue pendiente de revisión y estimación.
 
 ```{r}
 #| include: false
@@ -8,16 +8,25 @@ leer <- function(nombre) readRDS(file.path("datos/procesados", paste0(nombre, "_
 general <- leer("correlacion_general")
 central <- leer("correlacion_sensibilidad")
 ver <- leer("verificacion_historica")
+source("scripts/presentacion_libro.R", encoding = "UTF-8")
 fmt <- function(x) formatC(x, format = "f", digits = 4, decimal.mark = ",")
 mostrar <- function(x) {
   for (k in grep("Pearson|Spearman", names(x))) x[[k]] <- fmt(x[[k]])
-  knitr::kable(x, row.names = FALSE)
+  etiquetas <- c(Analisis = "Análisis", Empresas = "Empresas", Sector = "Sector",
+    Pearson = "Pearson", Spearman = "Spearman",
+    Pearson_ponderada = "Pearson ponderado", Spearman_no_ponderada = "Spearman sin pesos")
+  names(x) <- unname(etiquetas[names(x)])
+  tabla_libro(x)
 }
+sector_sin_pesos <- leer("correlacion_sectorial")
+sector_con_pesos <- leer("correlacion_sectorial_ponderada")
 ```
 
 ## Muestra general y sensibilidad
 
-La serie completa conserva `r general$Empresas` empresas con ambos cocientes finitos y sector informado. El recorte conjunto conserva `r central$Empresas` dentro de los percentiles 1 y 99 de ambas variables, incluidos los límites. El valor agregado admite cualquier signo.
+La muestra histórica completa conserva `r general$Empresas` empresas con ambos cocientes finitos y sector informado. El recorte conjunto conserva `r central$Empresas` dentro de los percentiles 1 y 99 de ambas variables, incluidos los límites. El valor agregado admite cualquier signo.
+
+**Pearson** resume asociación lineal; **Spearman**, asociación entre posiciones o rangos. Ninguno controla por capital, plantilla o actividad. El recorte es una muestra de sensibilidad: los microdatos y la estimación general permanecen intactos.
 
 ```{r}
 #| echo: false
@@ -35,18 +44,32 @@ El Pearson general ponderado es `r fmt(ver$ponderada$Pearson_ponderada)`. El cá
 mostrar(ver$ponderada)
 ```
 
+Los coeficientes generales están próximos a cero tanto con la muestra completa como con el recorte. La ponderación cambia cuánto contribuye cada empresa y lleva el Pearson a un valor aún más cercano a cero. Estos resultados no muestran una asociación general fuerte entre los cocientes, pero no prueban ausencia de relaciones no lineales o condicionadas a otras características. Tampoco constituyen pruebas de significancia ajustadas al diseño de ENESEM.
+
 ```{r}
 #| echo: false
 #| label: fig-historica-dispersion
 #| fig-cap: "Empresas de la sensibilidad histórica dentro de ambos intervalos percentilares"
+#| fig-width: 8
+#| fig-height: 5
 source("scripts/muestras_historicas.R", encoding = "UTF-8")
 b <- readRDS("datos/procesados/base_estudio.rds")
 d <- b[muestras_historicas(b)$central, ]
 stopifnot(nrow(d) == central$Empresas)
+par(mar = c(4.5, 6.4, 1.2, 1), mgp = c(3.0, 0.8, 0))
 plot(d$horas_por_trabajador, d$productividad_por_trabajador, pch = 16, cex = .4,
+     axes = FALSE, col = grDevices::adjustcolor("#176B87", alpha.f = 0.35),
      xlab = "Horas anualizadas por ocupado de noviembre",
-     ylab = "Valor agregado anual por ocupado de noviembre (USD)")
+     ylab = "")
+title(ylab = "VA anual por ocupado (USD)", line = 4.5)
+xt <- axTicks(1)
+yt <- axTicks(2)
+axis(1, at = xt, labels = numero_libro(xt, 0))
+axis(2, at = yt, labels = numero_libro(yt, 0), las = 1, cex.axis = 0.85)
+box()
 ```
+
+La nube muestra empresas con niveles muy distintos de VA por ocupado para valores de horas próximos. Sus concentraciones verticales no representan trayectorias de una misma empresa y no permiten inferir el efecto de cambiar su jornada. Se visualizan solo las empresas de la sensibilidad P1–P99; la correlación general de la tabla anterior utiliza la muestra completa.
 
 ## Detalle sectorial y minería
 
@@ -56,15 +79,17 @@ La primera tabla presenta las correlaciones sin ponderar. La segunda exige un pe
 #| echo: false
 #| label: tbl-historica-sector
 #| tbl-cap: "Correlaciones sectoriales sin ponderar"
-mostrar(leer("correlacion_sectorial"))
+mostrar(sector_sin_pesos)
 ```
 
 ```{r}
 #| echo: false
 #| label: tbl-historica-sector-peso
 #| tbl-cap: "Correlaciones sectoriales en empresas con peso válido"
-mostrar(leer("correlacion_sectorial_ponderada"))
+mostrar(sector_con_pesos)
 ```
+
+El signo de Pearson cambia al ponderar en comercio y construcción, mientras manufactura conserva un valor positivo pequeño. Servicios sigue próximo a cero. Estos cambios muestran que la composición y los pesos influyen en la asociación observada; no bastan para comparar causalmente sectores ni para afirmar significancia. La columna de Spearman de la segunda tabla sigue siendo **sin ponderar**.
 
 En minería el Pearson sin ponderar cambia de `r fmt(ver$mineria$Pearson[1])` a `r fmt(ver$mineria$Pearson[2])` al recortar únicamente el VA por ocupado entre sus percentiles sectoriales 1 y 99. Ambos cálculos utilizan empresas mineras con peso válido.
 
@@ -75,4 +100,6 @@ En minería el Pearson sin ponderar cambia de `r fmt(ver$mineria$Pearson[1])` a 
 mostrar(ver$mineria)
 ```
 
-Los coeficientes son descriptivos. El archivo público permite utilizar los pesos finales y deja sin identificar la precisión del diseño para estos cocientes. La encuesta transversal tampoco identifica el efecto causal de modificar la jornada.
+La comparación minera pasa de `r ver$mineria$Empresas[1]` a `r ver$mineria$Empresas[2]` empresas. El cambio del Pearson revela sensibilidad a la cola de VA por ocupado; no justifica preferir automáticamente la muestra recortada ni borrar observaciones válidas. Spearman varía menos porque utiliza rangos en lugar de las magnitudes originales.
+
+**Alcance del archivo histórico.** Los cocientes con denominador común, las diferencias de composición y la sensibilidad a extremos limitan su lectura económica. Se conservan como antecedente verificable, no como sustituto de la comparación empresarial con controles. La incertidumbre del diseño para estos cocientes y los efectos causales de modificar la jornada no quedan identificados con este ejercicio.

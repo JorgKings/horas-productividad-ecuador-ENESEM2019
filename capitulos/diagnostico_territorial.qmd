@@ -1,27 +1,49 @@
 # Diagnóstico territorial
 
-La provincia identifica la ubicación de la empresa. Una empresa puede tener establecimientos y ocupados en varias provincias. Los dominios de diseño de ENESEM 2019 son nacionales, por sección de actividad y tamaño. Los pesos permiten describir la composición territorial de la muestra expandida. La precisión de los cocientes provinciales queda sin cuantificar. [Diseño muestral INEC, §§2.1.3 y 2.1.15](https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Encuesta_Estructural_Empresarial/2019/2019_ENESEM_Metodologia%20de%20dise%C3%B1o%20muestral.pdf)
+La provincia corresponde a la identificación de la empresa, que puede tener establecimientos y ocupados en otros territorios. El diagnóstico distingue **cobertura de observaciones** e **indicadores exploratorios**: tener registros en una provincia no demuestra precisión estadística para estimar su desempeño. Los dominios del diseño son nacionales, por sección de actividad y tamaño. [Diseño muestral INEC, §§2.1.3 y 2.1.15](https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Encuesta_Estructural_Empresarial/2019/2019_ENESEM_Metodologia%20de%20dise%C3%B1o%20muestral.pdf)
 
-## Cobertura y resultados exploratorios
+## Cobertura de la muestra
 
-La tabla se ordena por código provincial. El total expandido comprende todos los registros con peso válido. Los dos cocientes usan únicamente empresas con horas anualizadas y empleo positivos y valor agregado finito, conservando su signo. El número efectivo de Kish describe la desigualdad de los pesos entre esas empresas. La última columna indica la participación de la mayor empresa en el empleo expandido elegible.
+La tabla se ordena por código provincial. **Registros** cuenta las empresas observadas; **Expandidas** suma sus pesos finales; **Elegibles** cuenta las que tienen horas anualizadas, empleo y peso positivos y valor agregado finito, incluidos los valores nulos y negativos. El **N de Kish** resume la desigualdad de los pesos entre elegibles: no representa otra muestra observada ni un error estándar.
 
 ```{r}
 #| label: tbl-territorial
 #| echo: false
-#| tbl-cap: "Cobertura provincial y cocientes exploratorios de la muestra analítica"
+#| tbl-cap: "Cobertura provincial: registros, expansión y elegibilidad"
+source("scripts/presentacion_libro.R", encoding = "UTF-8")
 p <- readRDS("datos/procesados/diagnostico_territorial_2019.rds")
 visible <- p$Estado == "Exploratorio provincial"
-formato <- function(x, dec) formatC(x, format = "f", digits = dec,
-                                     big.mark = ".", decimal.mark = ",")
+formato <- numero_libro
 economico <- function(x, dec) ifelse(visible, formato(x, dec), "Omitido")
-knitr::kable(data.frame(
-  Provincia = p$Nombre_provincia, Registros = p$Registros,
-  "Empresas expandidas" = formato(p$Expandidas_total, 1), Elegibles = p$Empresas_muestra,
-  "N efectivo" = formato(p$N_efectivo_pesos, 1),
-  "Horas anualizadas/ocupado" = economico(p$Horas_por_trabajador, 1),
-  "USD/ocupado" = economico(p$Productividad_USD, 2),
-  "Mayor cuota de empleo (%)" = formato(100*p$Cuota_max_empleo, 1), check.names = FALSE))
+provincia_corta <- ifelse(p$Nombre_provincia == "Santo Domingo de los Tsáchilas",
+                          "Santo Domingo", p$Nombre_provincia)
+tabla_libro(data.frame(
+  Provincia = provincia_corta, Registros = p$Registros,
+  Expandidas = formato(p$Expandidas_total, 1), Elegibles = p$Empresas_muestra,
+  "N de Kish" = formato(p$N_efectivo_pesos, 1), check.names = FALSE),
+  align = c("l", "r", "r", "r", "r"))
 ```
 
-En `r sum(visible)` provincias se muestran cocientes exploratorios. Para `r sum(!visible)` se omiten porque una sola empresa aporta al menos la mitad del denominador. Es una regla editorial de concentración. Un valor inferior a la mitad permite mostrar el descriptivo y deja abierta su incertidumbre. El estudio no asigna posiciones de desempeño a las provincias ni interpreta sus diferencias como significativas. [Regla y evidencia del Issue 2](../documentacion/issue_2_metodologia.md)
+**Nota:** se abrevia Santo Domingo de los Tsáchilas como Santo Domingo en ambas tablas. Cada fila representa una provincia; los conteos observados y expandidos no son intercambiables.
+
+Guayas y Pichincha reúnen `r formato(sum(p$Registros[p$Nombre_provincia %in% c("Guayas", "Pichincha")]), 0)` de los `r formato(sum(p$Registros), 0)` registros (`r formato(100 * sum(p$Registros[p$Nombre_provincia %in% c("Guayas", "Pichincha")]) / sum(p$Registros), 1)` %). La concentración de observaciones limita la comparación equilibrada entre territorios. A su vez, un N de Kish bajo respecto al número de elegibles indica que los pesos están concentrados; no cuantifica por sí solo la incertidumbre de un cociente.
+
+## Indicadores provinciales exploratorios
+
+Los dos indicadores dividen totales expandidos por el mismo empleo expandido elegible. **Máx. empleo** es la participación de una sola empresa en ese denominador. «Omitido» indica que se aplica la regla de presentación, sin introducir rankings.
+
+```{r}
+#| label: tbl-territorial-indicadores
+#| echo: false
+#| tbl-cap: "Indicadores provinciales exploratorios y concentración del denominador"
+tabla_libro(data.frame(
+  Provincia = provincia_corta,
+  "Horas/ocupado" = economico(p$Horas_por_trabajador, 1),
+  "VA/ocupado (USD)" = economico(p$Productividad_USD, 2),
+  "Máx. empleo (%)" = formato(100 * p$Cuota_max_empleo, 1), check.names = FALSE),
+  align = c("l", "r", "r", "r"))
+```
+
+Se muestran cocientes en **`r sum(visible)` provincias** y se omiten en **`r sum(!visible)`**, porque una empresa aporta al menos la mitad del empleo expandido elegible. Esa regla editorial limita la dominación individual; **no certifica precisión ni representatividad** cuando se cumple. Un dato omitido no significa que la provincia carezca de actividad económica.
+
+Las diferencias de VA por ocupado pueden recoger especialización sectorial, escala, capital y precios, además de condiciones territoriales. La sede empresarial tampoco localiza toda la producción. En consecuencia, estos descriptivos permiten reconocer diferencias observadas, pero no atribuirlas a la provincia ni establecer su significancia. [Regla y evidencia del Issue 2](../documentacion/issue_2_metodologia.md)

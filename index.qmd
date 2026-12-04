@@ -7,13 +7,13 @@
 empresas_originales <- nrow(readRDS("datos/procesados/base_estudio.rds"))
 ```
 
-Este estudio describe el trabajo y el valor agregado de las empresas medianas y grandes cubiertas por ENESEM 2019. El Tomo I del INEC aporta `r empresas_originales` registros empresariales.
+Este estudio examina el tiempo de trabajo y el valor agregado de las empresas medianas y grandes cubiertas por ENESEM 2019 del INEC. El Tomo I aporta `r empresas_originales` registros empresariales; la unidad de análisis es la empresa.
 
-Los diagnósticos sectoriales describen la muestra con los pesos finales. Las comparaciones provinciales admitidas son exploratorias. Los cruces provincia-sector documentan cobertura. [Alcance territorial](capitulos/diagnostico_territorial.qmd)
+El libro reúne indicadores sectoriales ponderados, comparaciones provinciales exploratorias y cobertura de los cruces provincia-sector. No asigna rankings territoriales de desempeño. El [diagnóstico territorial](capitulos/diagnostico_territorial.qmd) explica las reglas de presentación.
 
-El diseño empresarial provisional relaciona el valor agregado anual con la intensidad horaria de noviembre, el empleo, el capital inicial, el sector y la provincia. Su estimación queda pendiente. Las horas anualizadas se conservan para comparar ambas intensidades en las mismas empresas. [Datos y variables](capitulos/datos_variables.qmd)
+El diseño empresarial provisional relaciona el valor agregado anual con las horas anualizadas por ocupado de noviembre, el empleo, el capital inicial, el sector y la provincia. Su estimación queda pendiente; la intensidad observada en noviembre se usará como comprobación secundaria en las mismas empresas. [Datos y variables](capitulos/datos_variables.qmd)
 
-El [archivo de correlaciones](capitulos/evidencia_correlacional.qmd) reproduce el análisis anterior. Ambos cocientes comparten el empleo de noviembre como denominador.
+El [archivo histórico](capitulos/evidencia_correlacional.qmd) conserva las correlaciones entre dos cocientes que comparten el empleo de noviembre como denominador. No sustituye al modelo con controles ni identifica efectos de reducir la jornada.
 
 ## Autores
 

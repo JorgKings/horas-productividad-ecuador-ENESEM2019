@@ -1,6 +1,6 @@
-# Problemas y potencialidades productivas
+# Cobertura de los cruces provincia-sector
 
-## Cobertura de los cruces provincia-sector
+## Presencia de empresas por actividad y provincia
 
 La siguiente tabla muestra cuántas de las 24 provincias aportan empresas por sector. Incluye la grilla completa, incluso los cruces sin registros. Una celda sin observaciones indica ausencia en la muestra. La actividad económica de esa celda en la población queda desconocida.
 
@@ -9,15 +9,21 @@ La siguiente tabla muestra cuántas de las 24 provincias aportan empresas por se
 #| echo: false
 #| tbl-cap: "Cobertura observada de los cruces provincia-sector"
 x <- readRDS("datos/procesados/diagnostico_provincia_sector_2019.rds")
+source("scripts/presentacion_libro.R", encoding = "UTF-8")
 por_sector <- lapply(split(x, x$Sector), function(d) {
   data.frame(Sector = d$Sector[1], Provincias = nrow(d),
     "Con registros" = sum(d$Registros > 0),
     "Con elegibles" = sum(d$Empresas_muestra > 0),
     "Sin registros" = sum(d$Registros == 0), check.names = FALSE)
 })
-knitr::kable(do.call(rbind, por_sector), row.names = FALSE)
+tabla_cobertura <- do.call(rbind, por_sector)
+tabla_libro(tabla_cobertura, align = c("l", "r", "r", "r", "r"))
 ```
 
-Los cruces provincia-sector quedan fuera de los dominios nacionales previstos por el diseño. La comparación de brechas requeriría además la incertidumbre del cociente local y de su referencia sectorial, que contiene a las propias empresas de la provincia. Por esas razones se retiran las clasificaciones anteriores de potencialidades y rezagos. El recuento de diez empresas por sí solo carece de respaldo como criterio de precisión para estos cruces.
+De las `r nrow(x)` combinaciones posibles, `r sum(x$Registros > 0)` tienen registros y `r sum(x$Registros == 0)` no están observadas. Servicios aparece en `r tabla_cobertura[tabla_cobertura$Sector == "Servicios", "Con registros"]` provincias y minería en `r tabla_cobertura[tabla_cobertura$Sector == "Minería", "Con registros"]` provincias. Esto describe **la cobertura de la muestra**, no la extensión real de cada actividad ni su productividad relativa.
 
-El estudio conserva la provincia como característica de la empresa y el sector como característica de su actividad. Se pueden emplear como controles en el diseño B propuesto. La interpretación se limita a asociaciones empresariales condicionadas a las características observadas. [Regla de presentación y tabla de celdas](../documentacion/issue_2_metodologia.md)
+## Por qué no se presentan brechas ni rankings
+
+Los cruces provincia-sector quedan fuera de los dominios nacionales previstos por el diseño. La comparación de brechas requeriría además la incertidumbre tanto del cociente local como de su referencia sectorial, que incluye a las propias empresas de la provincia. Por esas razones se mantienen retiradas las clasificaciones anteriores de potencialidades y rezagos. Reunir diez empresas no basta para demostrar precisión.
+
+La provincia y el sector se conservan como características observadas para el análisis empresarial en el diseño B propuesto. Incorporarlas como controles no convierte una celda escasa en una estimación territorial representativa; la interpretación se limita a asociaciones empresariales condicionadas a las características observadas. [Regla de presentación y tabla de celdas](../documentacion/issue_2_metodologia.md)

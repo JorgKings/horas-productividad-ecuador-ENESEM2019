@@ -1,0 +1,369 @@
+---
+pagetitle: "Horas de trabajo y desempeño empresarial en Ecuador — ENESEM 2019"
+---
+
+## {.unlisted data-menu-title="Portada institucional"}
+
+::: {.portada-hero}
+::: {.portada-top}
+![](assets/unl_logo_header.png){alt="Logotipo oficial de la Universidad Nacional de Loja"}
+
+::: {.portada-asignatura}
+**Universidad Nacional de Loja**  
+Asignatura: **Planificación Territorial**  
+Enfoque cuantitativo, empresarial y transversal
+:::
+:::
+
+<div class="portada-titulo">Horas de trabajo y desempeño empresarial en Ecuador</div>
+<p class="portada-subtitulo">Diagnóstico sectorial y territorial, fundamentación teórica y modelo empresarial propuesto con microdatos ENESEM 2019</p>
+:::
+
+::: {.portada-meta}
+::: {.meta-box}
+**Autores**
+Jorge Reyes  
+Homero Contento
+:::
+
+::: {.meta-box}
+**Docente**
+*[Nombre del/de la docente — por completar]*
+:::
+
+::: {.meta-box}
+**Contexto de exposición**
+Fecha: *[Por confirmar]*  
+Base analizada: ENESEM 2019 (INEC)
+:::
+:::
+
+::: {.notes}
+Buenos días. Presentamos el avance de nuestra investigación para la asignatura Planificación Territorial, desarrollada en la Universidad Nacional de Loja. Examinamos la relación entre la intensidad horaria del trabajo y el valor agregado de las empresas medianas y grandes de Ecuador usando los microdatos públicos de la Encuesta Estructural Empresarial (ENESEM) 2019 del INEC. En esta exposición cubrimos el problema económico, la fundamentación teórica revisada, los resultados descriptivos certificados del primer objetivo y la especificación econométrica propuesta para el segundo objetivo, actualmente pendiente de estimación.
+:::
+
+## Problema económico que motiva la investigación
+
+::: {.grid-2}
+::: {.card .card-navy}
+### Dos márgenes distintos del trabajo
+- **Margen extensivo ($N$):** cuántas personas emplea la empresa.
+- **Margen intensivo ($h$):** cuántas horas aporta cada ocupado.
+- Dos empresas con igual plantilla pueden operar con volúmenes de trabajo muy distintos (turnos vs. tiempo parcial).
+- Contratar implica **costos cuasifijos** (selección y capacitación), mientras que ampliar horarios modifica el uso de la capacidad instalada [@delmez2018].
+:::
+
+::: {.card .card-gold}
+### Tensión económica en Ecuador
+- Prolongar la jornada puede elevar el producto total, pero también enfrentar **rendimientos decrecientes** por fatiga o congestión [@pencavel2015].
+- Los cocientes agregados del INEC no distinguen cuánto obedece a **horas**, **escala**, **capital** o **sector**.
+- **Vacío práctico:** se requiere comparar empresas observacionalmente comparables antes de atribuir diferencias de valor agregado al tiempo de trabajo.
+:::
+:::
+
+::: {.alerta-box}
+**Alcance:** Un corte transversal de 2019 permite estudiar **asociaciones condicionadas** entre empresas; no identifica el efecto causal de reformar la jornada laboral.
+:::
+
+::: {.notes}
+El punto de partida económico es que el trabajo no se reduce al número de trabajadores. Ampliar la plantilla y prolongar las horas de quienes ya trabajan responden a costos y mecanismos distintos. A su vez, más horas pueden coincidir con mayor producto total y menor producto marginal por hora. En Ecuador, los tabulados publicados muestran diferencias sectoriales agregadas, pero mezclan escala, capital y actividad. Nuestro estudio aborda ese problema a nivel de empresa con un diseño transversal y no causal.
+:::
+
+## Antecedentes científicos y brecha (*gap*)
+
+::: {.grid-3}
+::: {.card .card-accent}
+<span class="badge-tag">1. Nivel individual / tarea</span>
+
+### Rendimiento horario
+- **Pencavel (2015):** producción física semanal en municiones (Reino Unido); rendimientos decrecientes en jornadas largas.
+- **Collewet & Sauermann (2017):** duración de llamadas en agentes; la fatiga reduce el rendimiento.
+- **Límite:** tareas individuales homogéneas; no trasladable directo a promedios empresariales.
+:::
+
+::: {.card .card-accent}
+<span class="badge-tag">2. Nivel empresarial</span>
+
+### Márgenes y composición
+- **Delmez & Vandenberghe (2018):** panel belga (empresa-año); separa $N$ y $h$, halla productividad horaria decreciente y costos cuasifijos (~20 %).
+- **Pavcnik (2002):** plantas chilenas; la recomposición entre unidades altera la productividad agregada.
+- **Límite:** paneles longitudinales con trayectorias ausentes en ENESEM.
+:::
+
+::: {.card .card-gold}
+<span class="badge-tag badge-warn">3. Ecuador y brecha</span>
+
+### Oportunidad del estudio
+- **Camino-Mogro et al. (2018):** manufactura (ventas y PTF) por empleo, activos y materias primas.
+- **Campoverde et al. (2022):** panel formal con capital TIC.
+- **INEC (2021):** VA por hora agregado.
+- **Brecha:** falta evaluar cómo se asocia el **VA anual** con la **intensidad horaria anualizada** controlando escala, capital, sector y provincia.
+:::
+:::
+
+::: {.notes}
+La literatura distingue claramente el nivel de análisis. Pencavel y Collewet-Sauermann documentan fatiga en tareas individuales, pero sus umbrales no pueden aplicarse sin más a una empresa completa. Delmez y Vandenberghe nos dan la referencia metodológica más cercana al separar empleo y horas por trabajador en empresas belgas. En Ecuador, Camino-Mogro y Campoverde estudian ventas y productividad total de los factores, y el INEC publica cocientes agregados; sin embargo, no examinan la asociación condicional del valor agregado anual con la intensidad horaria anualizada a nivel empresarial.
+:::
+
+## Fundamentación teórica: tres ejes articulados
+
+::: {.grid-3}
+::: {.card .card-navy}
+### A. Teoría de la producción
+$$Y_i = F(K_i, N_i, h_i, \text{sector}, \text{provincia})$$
+- **Dependiente:** valor agregado anual (`valag = prodtota - consint`).
+- Mide creación neta de valor mejor que ventas brutas [@camino2018; @ocde2001].
+- En niveles evita compartir `totalpeoc` en ambos denominadores y conserva `VA <= 0`.
+:::
+
+::: {.card .card-accent}
+### B. Intensidad horaria
+- **Margen extensivo ($N$) vs. intensivo ($h$)** no son intercambiables [@delmez2018].
+- **Signo abierto:** mayor utilización de máquinas (+) frente a fatiga, congestión o tiempo parcial (-).
+- Evidencia individual [@pencavel2015; @collewet2017] motiva no linealidad, sin extrapolar umbrales a firmas.
+:::
+
+::: {.card .card-gold}
+### C. Heterogeneidad
+- **`totalpeoc`:** escala laboral (solo medida en noviembre).
+- **Capital inicial:** capacidad física instalada; costo histórico omite uso efectivo e intangibles [@campoverde2022].
+- **Sector y provincia:** tecnología, precios y localización (sede ≠ plantas; precisión territorial limitada).
+:::
+:::
+
+::: {.notes}
+Nuestro marco teórico integra tres ejes. Primero, en teoría de la producción elegimos el valor agregado anual en niveles como variable dependiente porque descuenta insumos intermedios y evita la correlación mecánica de dividir ambos lados por el empleo. Segundo, distinguimos el margen extensivo e intensivo del trabajo, reconociendo fuerzas teóricas de signo opuesto que dejan abierto el signo en corte transversal. Tercero, justificamos controlar por plantilla, capital de apertura, sector y provincia, haciendo explícitas las limitaciones de medición contable y geográfica de ENESEM 2019.
+:::
+
+## Pregunta de investigación y objetivos
+
+::: {.ecuacion-box}
+**Pregunta:** *¿Cómo varía el valor agregado de 2019 entre empresas medianas y grandes cubiertas por ENESEM con distinta intensidad horaria anualizada por ocupado (`hanuales / totalpeoc`), a empleo, capital inicial, sector y provincia comparables?*
+:::
+
+::: {.card .card-navy style="margin-bottom: 0.6em;"}
+### Objetivo general
+Estudiar la relación entre la intensidad horaria y el desempeño productivo de las empresas medianas y grandes cubiertas por ENESEM 2019, atendiendo a su actividad económica, ubicación y dotación de trabajo y capital.
+:::
+
+::: {.grid-2}
+::: {.card .card-accent}
+<span class="badge-tag">Objetivo específico 1 (Completado)</span>
+
+Caracterizar la intensidad horaria y la productividad aparente de las empresas cubiertas por ENESEM 2019, considerando diferencias sectoriales y comparaciones provinciales de alcance exploratorio.
+:::
+
+::: {.card .card-gold}
+<span class="badge-tag badge-warn">Objetivo específico 2 (Propuesto)</span>
+
+Analizar la asociación entre `valag` anual y `hanuales / totalpeoc`, controlando por empleo, capital inicial, sector y provincia, y evaluar su sensibilidad frente a `v5174 / totalpeoc` sobre una muestra común.
+:::
+:::
+
+::: {.notes}
+La pregunta de investigación alinea exactamente la unidad empresarial, la variable explicativa principal (`hanuales / totalpeoc`) y el conjunto de controles observables. El proyecto se organiza en dos objetivos específicos: el primero, de carácter descriptivo, ya está desarrollado y certificado en el libro; el segundo plantea el análisis empresarial condicionado y la prueba de sensibilidad con las horas observadas de noviembre en una muestra común, etapa que permanece pendiente de aprobación y estimación.
+:::
+
+## ENESEM 2019: fuente, cobertura y unidad de análisis
+
+::: {.grid-4}
+::: {.kpi-card}
+<div class="kpi-num">3.779</div>
+<div class="kpi-label">Empresas medianas y grandes (base original íntegra)</div>
+:::
+
+::: {.kpi-card}
+<div class="kpi-num">1.060</div>
+<div class="kpi-label">Variables en el Tomo I público (INEC)</div>
+:::
+
+::: {.kpi-card}
+<div class="kpi-num">5</div>
+<div class="kpi-label">Grandes sectores con dominio nacional</div>
+:::
+
+::: {.kpi-card}
+<div class="kpi-num">24</div>
+<div class="kpi-label">Provincias registradas (según sede declarada)</div>
+:::
+:::
+
+::: {.grid-2}
+::: {.card .card-accent}
+### Ventanas temporales de medición
+- **`valag`:** flujo anual del ejercicio 2019 (USD corrientes).
+- **`v5174` y `totalpeoc`:** horas-persona y ocupados del **1 al 30 de noviembre de 2019**.
+- **Capital inicial:** saldo contable al 1 de enero (6 rubros de edificios y equipo).
+:::
+
+::: {.card .card-gold}
+### Cómo se construye `hanuales`
+- El INEC estima `hanuales` multiplicando las horas de noviembre por los **meses de operación declarados** (Ficha 9).
+- **No es un registro observado de los 12 meses:** supone estabilidad mensual en los meses activos.
+- El archivo público no incluye un campo independiente de meses operados.
+:::
+:::
+
+::: {.notes}
+Trabajamos exclusivamente con el Tomo I de ENESEM 2019, que reúne 3.779 empresas medianas y grandes y 1.060 variables. Es crucial resaltar la asimetría temporal del formulario: el valor agregado cubre todo el año 2019, mientras que el empleo y las horas observadas corresponden a noviembre. Las horas anualizadas (`hanuales`) no son una suma de planillas mensuales, sino una estimación institucional del INEC basada en noviembre y los meses de operación. Por eso es indispensable conservar ambos indicadores.
+:::
+
+## Tratamiento de microdatos e indicadores
+
+::: {.grid-2}
+::: {.card .card-navy}
+### Indicadores y roles analíticos
+- **Explicativa principal candidata:** `hanuales / totalpeoc` (horas anualizadas por ocupado de noviembre).
+- **Sensibilidad y base mensual:** `v5174 / totalpeoc` (explica la construcción y separa intensidad mensual de duración).
+- **Descriptivos agregados (Obj. 1):** cocientes de totales expandidos:
+$$H_s = \frac{\sum_{i \in s} h_i f_i}{\sum_{i \in s} n_i f_i}, \qquad P_s = \frac{\sum_{i \in s} VA_i f_i}{\sum_{i \in s} n_i f_i}$$
+:::
+
+::: {.card .card-accent}
+### Elegibilidad y preservación muestral
+- **Base original:** `3.779` filas preservadas sin borrados.
+- **Muestra anualizada / sectorial:** `3.677` empresas elegibles (`102` excluidas por horas anualizadas no positivas/nulas).
+- **Casos conservados en `3.677`:** `132` con `valag < 0`, `1` con `valag = 0` y `38` imputadas.
+- **Sensibilidad ampliada de noviembre:** `3.706` empresas (reincorpora `29` casos válidos con `v5174 > 0` y `hanuales = 0`).
+:::
+:::
+
+::: {.nota-fuente}
+Fuente: Microdatos ENESEM 2019 (INEC) y reglas certificadas de los Issues 1 y 3 (`base_estudio.rds`, `muestras_issue_3.csv`).
+:::
+
+::: {.notes}
+Ningún filtro altera los 3.779 registros originales; la elegibilidad se define por indicador. Para el primer objetivo usamos cocientes de totales expandidos con el factor `f_exp`, evitando promedios simples de razones individuales. En la muestra de 3.677 empresas elegibles conservamos los 132 casos de valor agregado negativo y 1 caso nulo. Además, identificamos 29 empresas con horas positivas en noviembre pero cero anualizadas; las preservamos para la comprobación ampliada de noviembre con 3.706 empresas.
+:::
+
+## Objetivo 1: diferencias sectoriales (n = 3.677)
+
+::: {.grid-2}
+![](figuras/fig_sector_horas.png){width="100%"}
+
+![](figuras/fig_sector_productividad.png){width="100%"}
+:::
+
+::: {.grid-3}
+::: {.card .card-navy}
+**Brecha horaria acotada:** `126,8` horas entre Minería (`2.700,6`) y Servicios (`2.573,8`), equivalente a `+4,9 %`.
+:::
+
+::: {.card .card-gold}
+**Brecha de VA amplificada:** Minería (`USD 181.087,91`) equivale a **`6,5×`** Servicios (`USD 28.056,15`).
+:::
+
+::: {.card .card-accent}
+**Heterogeneidad interna:** la mediana minera sin ponderar (`USD 26.678,3`) dista del agregado ponderado.
+:::
+:::
+
+::: {.nota-fuente}
+Fuente: Elaboración propia con datos ponderados de ENESEM 2019 (`diagnostico_sectorial_2019.rds`). Refleja capital, escala y precios, no efecto causal de las horas.
+:::
+
+::: {.notes}
+Estos dos gráficos resumen los resultados certificados del primer objetivo sobre 3.677 empresas con pesos finales. En el panel izquierdo, las horas anualizadas por ocupado muestran poca variación entre sectores: apenas 4,9 % entre Minería y Servicios. En el panel derecho, el valor agregado por ocupado de Minería supera en 6,5 veces al de Servicios. Además, la mediana empresarial minera sin ponderar es de apenas 26.678 dólares, lo que demuestra fuerte dispersión interna y confirma que estos agregados reflejan capital, precios y escala, no un efecto directo de la jornada.
+:::
+
+## Objetivo 1: comparaciones territoriales y limitaciones
+
+::: {.grid-2}
+::: {}
+![](figuras/fig_territorial_exploratorio.png){width="100%"}
+:::
+
+::: {.card .card-navy}
+### Reglas y límites de representatividad
+- **Concentración muestral:** Pichincha (`1.416`) y Guayas (`1.364`) reúnen **`73,6 %`** de los `3.779` registros.
+- **Omisión editorial (6 provincias):** Bolívar, Cañar, Morona Santiago, Napo, Pastaza y Zamora Chinchipe se omiten porque **una sola empresa ≥ 50 %** del empleo expandido.
+- **Cruces provincia–sector:** de `120` celdas posibles, `84` tienen registros y `36` quedan vacías.
+- **Alcance:** los dominios del diseño INEC son nacionales; **sin rankings** ni errores estándar provinciales.
+:::
+:::
+
+::: {.nota-fuente}
+Fuente: `diagnostico_territorial_2019.rds` y `diagnostico_provincia_sector_2019.rds` (Issue 2). La sede empresarial puede operar establecimientos en otras provincias.
+:::
+
+::: {.notes}
+En el plano territorial, nuestra auditoría del diseño muestral impuso reglas estrictas. Primero, Pichincha y Guayas concentran el 73,6 % de las empresas observadas, y 36 de los 120 cruces provincia-sector carecen de registros. Segundo, aplicamos una regla de concentración para no exponer cocientes dominados por una única firma: en 6 provincias se omiten los indicadores porque una empresa supera el 50 % del empleo expandido. En las 18 restantes los valores son estrictamente exploratorios y no autorizan rankings provinciales ni inferencia territorial.
+:::
+
+## Objetivo 2: modelo empresarial e hipótesis propuestas
+
+::: {.ecuacion-box}
+$$Y_i = \alpha + \beta\,A_i + \gamma\,N_i + \delta\,K_i + \lambda_{s(i)} + \mu_{p(i)} + u_i, \qquad A_i = \frac{\mathrm{hanuales}_i}{\mathrm{totalpeoc}_i}$$
+:::
+
+::: {.grid-2}
+::: {.card .card-navy}
+### Especificación MCO en niveles (pendiente)
+- **Variable dependiente ($Y_i$):** `valag` anual en USD.
+- **Explicativa principal ($A_i$):** `hanuales / totalpeoc`; contraste interpretado en incrementos de `120` horas anualizadas.
+- **Controles:** plantilla (`totalpeoc`), capital inicial en millones de USD, sector (`des_sector`) y provincia (`provincia`).
+- **Archivo histórico sin controles:** Pearson general `-0,0477` (sin pesos) y `-0,0033` (ponderado) sobre cocientes con denominador común; **no sustituye al modelo**.
+:::
+
+::: {.card .card-gold}
+### Hipótesis contrastables (no causales)
+1. **Asociación anual:** $H_0:\beta = 0$ vs. $H_1:\beta \ne 0$ (signo abierto a priori por fuerzas económicas opuestas).
+2. **Sensibilidad de medición:** sustituir $A_i$ por `v5174 / totalpeoc` en las mismas `3.677` empresas (y muestra ampliada `3.706`) para separar intensidad mensual y duración.
+3. **Interacción con escala:** evaluar si la pendiente en USD varía con `totalpeoc`.
+:::
+:::
+
+::: {.notes}
+Para el segundo objetivo proponemos estimar una proyección lineal por mínimos cuadrados ordinarios en niveles, pendiente de autorización académica y estimación. La ecuación mantiene el valor agregado en dólares como dependiente y `hanuales / totalpeoc` como explicativa principal, controlando por plantilla, capital de apertura, sector y provincia. Recordamos que las correlaciones bivariadas históricas rondan cero y mezclan denominadores comunes, por lo que no reemplazan este modelo. Formulamos hipótesis bilaterales con signo abierto, estrictamente asociativas y acompañadas de la prueba de sensibilidad con las horas de noviembre.
+:::
+
+## Innovación metodológica: MCO lineal vs. splines
+
+::: {.grid-2}
+::: {}
+![](figuras/fig_innovacion_splines.png){width="100%"}
+:::
+
+::: {.card .card-gold}
+### Por qué evaluar una extensión no lineal
+- El MCO lineal impone una **pendiente $\beta$ constante** en todo el soporte horario.
+- La teoría sugiere que podrían coexistir ganancias iniciales de utilización y atenuación posterior [@pencavel2015; @delmez2018].
+- **Propuesta:** comparar el ajuste MCO base frente a una especificación flexible con **splines** sobre `hanuales / totalpeoc`.
+- **Carácter exploratorio:** pregunta metodológica **por investigar**, sin presuponer curvatura ni significación previa en Ecuador.
+:::
+:::
+
+::: {.notes}
+Nuestra innovación econométrica propuesta consiste en contrastar el MCO lineal aditivo frente a una especificación flexible con splines sobre la intensidad horaria anualizada. Este gráfico es únicamente un esquema ilustrativo conceptual —no corresponde a datos reales de ENESEM 2019— y muestra por qué una pendiente constante podría ocultar tramos diferenciados sugeridos por la literatura. Lo planteamos estrictamente como una pregunta metodológica por contrastar en la etapa siguiente, sin asumir de antemano que la no linealidad exista o sea significativa en las empresas ecuatorianas.
+:::
+
+## Avances, limitaciones y próximas actividades
+
+::: {.grid-3}
+::: {.card .card-navy}
+### Avances certificados
+- **5 Issues** metodológicos cerrados y auditados.
+- Base íntegra de `3.779` empresas y flujo Quarto HTML/PDF reproducible.
+- Diagnóstico sectorial y territorial exploratorio completado.
+- Marco teórico e hipótesis formalizados.
+:::
+
+::: {.card .card-gold}
+### Limitaciones del estudio
+- **Diseño transversal:** choques de demanda y precios impiden inferencia causal.
+- **`hanuales` estimadas:** asumen estabilidad mensual desde noviembre.
+- **Controles:** sede ≠ establecimientos; capital contable histórico; precisión provincial sin estimar.
+:::
+
+::: {.card .card-accent}
+### Próximas actividades
+1. Revisión académica del diseño B propuesto.
+2. Estimación del modelo MCO en niveles y sensibilidad con `v5174 / totalpeoc`.
+3. Evaluación exploratoria de splines e interacción con escala.
+4. Discusión condicionada de resultados frente a la literatura.
+:::
+:::
+
+::: {.notes}
+En síntesis, el proyecto cuenta ya con cinco Issues metodológicos auditados, una base certificada de 3.779 empresas, un libro reproducible en HTML y PDF y una fundamentación teórica consolidada. Reconocemos con transparencia las limitaciones propias de un corte transversal y de la medición anualizada del INEC. Con la aprobación docente, el siguiente paso será estimar el modelo MCO en niveles, ejecutar la sensibilidad con las horas de noviembre y contrastar la extensión no lineal con splines. Muchas gracias y quedamos atentos a sus observaciones.
+:::

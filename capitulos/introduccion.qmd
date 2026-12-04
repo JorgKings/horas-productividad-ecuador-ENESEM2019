@@ -4,18 +4,23 @@
 
 Dos empresas con la misma plantilla pueden utilizar cantidades distintas de trabajo. Una puede ampliar los turnos ante un pedido y otra repartir las mismas horas entre más personas. Las diferencias en empleo e intensidad horaria importan para interpretar el valor agregado. También importan los equipos disponibles, la actividad y los precios a los que cada empresa vende. Un aumento de las horas puede coincidir con mayor producción total y, a la vez, con menor producción por hora [@pencavel2015; @delmez2018].
 
-**¿Cómo varía el valor agregado de 2019 entre las empresas medianas y grandes cubiertas por ENESEM que registran distinta intensidad horaria en noviembre, a empleo, capital inicial, sector y provincia comparables?** La unidad de observación es la empresa. Su promedio mensual de horas por ocupado puede reflejar cambios en turnos o en la proporción de personal a tiempo parcial. La jornada de cada trabajador queda fuera de observación.
+**¿Cómo varía el valor agregado de 2019 entre las empresas medianas y grandes cubiertas por ENESEM con distinta intensidad horaria anualizada por persona ocupada en noviembre, a empleo, capital inicial, sector y provincia comparables?** La unidad de observación es la empresa. La intensidad anualizada combina las horas por ocupado de noviembre y la duración de la actividad durante el ejercicio. La jornada de cada trabajador queda fuera de observación.
 
 ## Antecedentes y contribución
 
 El INEC ya publicó el valor agregado por hora para el país y por sección de actividad [@inecboletin2019, gráfico de valor agregado por hora trabajada]. En Ecuador también se han estimado funciones de producción y productividad empresarial con información sobre empleo, activos, materias primas y tecnologías digitales [@camino2018; @campoverde2022]. Existe además un antecedente belga que distingue las horas por trabajador del número de trabajadores al estudiar el valor agregado [@delmez2018].
 
-La pregunta abierta **respecto de esos antecedentes** es cuánto difiere el valor agregado anual entre empresas ecuatorianas observacionalmente comparables cuya intensidad de noviembre difiere. La contribución propuesta consiste en estudiar esa asociación en el corte empresarial de 2019 y comprobar cuánto depende de usar el mes observado o su aproximación anualizada. Mantener las mismas empresas en esa sensibilidad permite distinguir un cambio de medición de un cambio de composición. La revisión es selectiva y permite delimitar este aporte sin reclamar primacía nacional.
+Los antecedentes ecuatorianos permiten situar las diferencias entre sectores. Queda por examinar cómo se relacionan, dentro de ese contexto, el valor agregado anual y las horas anualizadas por ocupado en empresas con empleo y capital comparables. La comparación con noviembre sobre las mismas empresas permite distinguir un cambio de medición de un cambio de composición. La revisión es selectiva y permite delimitar este aporte sin reclamar primacía nacional.
 
-## Objetivos provisionales
+## Objetivos de la investigación
 
-1. Describir la intensidad horaria y la productividad aparente en las empresas observadas, indicando la muestra y la ponderación de cada descriptivo. La lectura provincial es exploratoria bajo las reglas de presentación del estudio.
-2. Examinar, una vez revisada la especificación, la asociación entre valor agregado anual e intensidad de noviembre, condicionada a empleo, capital inicial, sector y provincia.
-3. Comparar las intensidades mensual y anualizada sobre la muestra común, atendiendo a sus unidades y a los meses de operación que incorpora la segunda.
+**Objetivo general.** Estudiar la relación entre intensidad horaria y desempeño productivo de las empresas medianas y grandes cubiertas por ENESEM 2019, atendiendo a su actividad económica, ubicación y dotación de trabajo y capital.
 
-Una empresa con demanda alta puede ampliar turnos y generar mayor valor agregado durante el mismo ejercicio. Este corte transversal deja abierta la dirección de esa relación. La estimación del diseño B sigue pendiente. Las correlaciones entre cocientes con denominador común se conservan en el [archivo histórico](evidencia_correlacional.qmd). Las [definiciones de las variables](datos_variables.qmd) precisan la población y los períodos de cada medida.
+**Objetivos específicos**
+
+1. Caracterizar la intensidad horaria y la productividad aparente de las empresas cubiertas por ENESEM 2019, considerando las diferencias sectoriales y las comparaciones provinciales de alcance exploratorio.
+2. Analizar la asociación entre el valor agregado anual y la intensidad horaria anualizada por persona ocupada, controlando por empleo, capital inicial, sector y provincia, y evaluar la sensibilidad de los resultados al utilizar la intensidad horaria de noviembre sobre una muestra común de empresas.
+
+En ambos objetivos, el personal ocupado corresponde a noviembre. El [diagnóstico sectorial](diagnostico_sectorial.qmd) y el [territorial](diagnostico_territorial.qmd) desarrollan el primero. El segundo orienta la especificación empresarial pendiente de estimación.
+
+Una empresa con demanda alta puede ampliar turnos y generar mayor valor agregado durante el mismo ejercicio. El corte transversal no permite separar esa respuesta de un efecto del tiempo de trabajo sobre el producto. La estimación del diseño B sigue pendiente; sus fundamentos teóricos sobre producción, márgenes del trabajo, heterogeneidad e hipótesis contrastables se desarrollan en la [revisión de literatura](revision_literatura.qmd). Las correlaciones entre cocientes con denominador común se conservan en el [archivo histórico](evidencia_correlacional.qmd), mientras que el capítulo de [datos y variables](datos_variables.qmd) delimita la población y los períodos observados.

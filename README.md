@@ -40,53 +40,27 @@ Los archivos de `datos/procesados/` y `_book/` se generan localmente. No es nece
 
 ## Cómo reproducir los resultados
 
-El procesamiento de los datos se realiza en **R**, mientras que el documento final se genera mediante **Quarto**.
+Instala R y Quarto. En R, instala los paquetes del libro con este comando. Las versiones verificadas figuran en `documentacion/dependencias.tsv`.
 
-Para ejecutar el proyecto se necesita tener instalados R y Quarto. También se requiere una distribución de LaTeX compatible con pdfLaTeX, KOMA-Script, Latin Modern y español si se desea generar la versión PDF.
-
-Las versiones utilizadas durante las verificaciones están registradas en documentacion/dependencias.tsv.
-
-Los paquetes principales de R pueden instalarse con:
-
-```
-install.packages(c(
-  "knitr",
-  "rmarkdown",
-  "ggplot2",
-  "tinytex",
-  "jsonlite"
-))
+```r
+install.packages(c("knitr", "rmarkdown", "ggplot2", "tinytex", "jsonlite"))
 ```
 
-Estas instrucciones instalan las versiones disponibles actualmente. Para reproducir un entorno histórico específico, se deben consultar las versiones documentadas.
+Desde la carpeta que contiene `_quarto.yml`, ejecuta:
 
-### Ejecutar el proyecto completo
-
-Desde una terminal situada en la carpeta principal del repositorio, ejecutar:
-
-```
-Rscript --vanilla scripts/00_reconstruir.R
+```sh
+quarto render . --to html
 ```
 
-Este script parte de la base original y ejecuta los procedimientos de preparación, análisis y validación en el orden establecido.
+Abre `_book/index.html` en tu navegador. En una descarga limpia, el primer renderizado prepara los datos desde el CSV del Tomo I incluido en el repositorio. En los siguientes, Quarto comprueba las huellas de fuentes y productos, reconstruye las etapas afectadas y reutiliza los resultados vigentes. El registro de la última preparación se guarda en `datos/procesados/preparacion_libro.log`.
 
-También verifica los archivos necesarios y genera el libro en HTML y PDF.
+HTML solo necesita R, sus paquetes y Quarto. Para generar además `_book/ENESEM-2019.pdf`, instala una distribución de LaTeX con pdfLaTeX, KOMA-Script, Latin Modern y soporte de español. Usa este comando para conservar el HTML ya generado:
 
-Una vez finalizado el proceso, los documentos pueden encontrarse en:
-
-- `_book/index.html`
-- `_book/ENESEM-2019.pdf`
-
-### Volver a generar el libro
-
-Si únicamente se modificó el texto y los datos procesados siguen siendo válidos, puede actualizarse el documento utilizando:
-
-```
-quarto render . --to html --no-clean
+```sh
 quarto render . --to pdf --no-clean
 ```
 
-Antes de compilar, el proyecto comprueba que los archivos utilizados correspondan a los resultados generados. Si los datos o los scripts de cálculo han cambiado, debe ejecutarse nuevamente el proceso completo.
+Si quieres conservar un PDF previo al actualizar el HTML, usa `quarto render . --to html --no-clean`. Para reproducir ambos formatos desde cero en una carpeta aislada y verificar también las tablas, cifras y figuras del libro, ejecuta `Rscript --vanilla scripts/00_reconstruir.R`.
 
 Las comprobaciones de reproducibilidad del Issue #3 se documentan en `documentacion/issue_3_metodologia.md`. El registro completo de ejecución se conserva localmente y el repositorio incluye un extracto de verificación sin rutas personales.
 
