@@ -1,0 +1,110 @@
+/*-- scss:defaults --*/
+$body-bg: #f6f7f5;
+$body-color: #152f42;
+$link-color: #165e7b;
+$presentation-heading-color: #102e48;
+$presentation-heading-font: Georgia, "Times New Roman", serif;
+$presentation-font-size-root: 32px;
+$presentation-line-height: 1.25;
+
+/*-- scss:rules --*/
+.reveal {font-family: "Segoe UI", Arial, sans-serif;}
+.reveal .slides section.slide {text-align:left;box-sizing:border-box;padding:22px 35px 10px;}
+.reveal .slides section.slide h2 {font-family:Georgia,serif;font-weight:normal;letter-spacing:-.03em;font-size:49px;line-height:1.06;margin:0 0 22px;padding:12px 0 17px;border-bottom:2px solid #d4aa61;text-wrap:balance;}
+.reveal .slides p {font-size:27px;line-height:1.28;margin:0 0 12px;}
+.reveal strong {font-weight:650;}
+.reveal .slides .lead p {font-family:Georgia,serif;font-size:36px;line-height:1.19;max-width:1150px;margin:12px 0 26px;color:#103d51;}
+.reveal .slides .pair,.reveal .slides .quad,.reveal .slides .evidence,.reveal .slides .numbers,.reveal .slides .byline,.reveal .slides .feature,.reveal .slides .measure,.reveal .slides .chartpair {display:grid;gap:21px;margin:18px 0;align-items:stretch;}
+.reveal .slides .pair,.reveal .slides .quad,.reveal .slides .byline,.reveal .slides .chartpair {grid-template-columns:repeat(2,minmax(0,1fr));}
+.reveal .slides .numbers,.reveal .slides .evidence {grid-template-columns:repeat(3,minmax(0,1fr));}
+.reveal .slides .unit {background:#fff;border-top:4px solid #23627a;padding:19px 22px 18px;}
+.reveal .slides .unit:nth-child(even) {border-color:#c69238;}
+.reveal .slides .unit p:first-child,.reveal .slides .interpretacion p:first-child {color:#103a52;font-size:30px;line-height:1.12;margin:0 0 13px;}
+.reveal .slides .unit p:last-child,.reveal .slides .interpretacion p:last-child {margin-bottom:0;}
+.reveal .slides .take {border-left:6px solid #ce9d49;background:#e9eff0;padding:16px 22px;margin:20px 0 12px;}
+.reveal .slides .take p {font-size:27px;margin:0;}
+.reveal .slides .refs p,.reveal .slides .citation {font-size:20px;line-height:1.21;color:#36556b;}
+.reveal .slides .refs p {margin-top:10px;}
+.reveal .slides .metric {border-top:3px solid #cba05b;padding:8px 8px 0 0;}
+.reveal .slides .metric strong {font:normal 70px/1 Georgia,serif;color:#115778;}
+.reveal .slides .metric p:last-child {font-size:24px;}
+.reveal .slides .measure {grid-template-columns:0.8fr 1.2fr;align-items:center;}
+.reveal .slides .equation,.reveal .slides .formula {color:#12354b;background:#e7eff1;text-align:center;padding:14px 20px;border-top:3px solid #23627a;}
+.reveal .slides math[display="block"] {margin:3px auto;font-size:1.28em;}
+.reveal .slides .formula p:last-child {font-size:22px;margin:8px 0 0;}
+.reveal .slides .equation p {margin:0;}
+.reveal .slides table {width:100%;font-size:23px;line-height:1.21;border-collapse:collapse;margin:12px 0;}
+.reveal .slides th {background:#183c54;color:white;font-weight:600;}
+.reveal .slides th,.reveal .slides td {padding:8px 13px;border-bottom:1px solid #beced1;}
+.reveal code {font-size:.83em;}
+.reveal .slides .feature {grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;}
+.reveal .slides .plot {background:#fff;text-align:center;line-height:0;}
+.reveal .slides .plot p {line-height:0;margin:0;}
+.reveal .slides img.chart {display:block;max-width:100%;width:100%;height:347px;object-fit:contain;margin:0;}
+.reveal .slides .chartpair img.chart {height:337px;}
+.reveal .slides .interpretacion {padding:16px 14px 16px 24px;border-left:3px solid #cf9e48;}
+.reveal .footer {font-size:15px;color:#4f6775;}
+.reveal .slides .cover h2 {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;}
+.reveal .slides .cover {background:#102f49;color:#fff;border-bottom:8px solid #d3a859;}
+.reveal .slides section.cover {padding:38px 52px 40px;}
+.reveal .slides .brand {display:flex;gap:28px;align-items:center;color:#eaf1f3;line-height:1.25;font-size:24px;}
+.reveal .slides .brand img {background:transparent;padding:8px 0;height:62px;max-width:245px;object-fit:contain;margin:0;}
+.reveal .slides .cover-title {font:normal 70px/1.05 Georgia,serif;letter-spacing:-.035em;max-width:1000px;margin:42px 0 16px;color:#fff;}
+.reveal .slides .cover-sub {font-size:31px;color:#cce1e8;}
+.reveal .slides .byline {margin:33px 0 20px;border-top:1px solid #6d8595;padding-top:20px;}
+.reveal .slides .author p:first-child {color:#f2cc87;font-size:19px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.reveal .slides .cover-date {font-size:21px;color:#d8e8ed;}
+
+.reveal .slides .resultados {margin:20px 0 12px;}
+.reveal .slides .barhead,.reveal .slides .barrow {display:grid;grid-template-columns:0.76fr 1.55fr 1.55fr;gap:22px;align-items:center;}
+.reveal .slides .barhead {font-size:21px;color:#284e60;padding:8px 0;border-bottom:2px solid #a3bdc3;}
+.reveal .slides .barrow {font-size:24px;padding:9px 0;border-bottom:1px solid #d4dfe0;}
+.reveal .slides .valbar {display:grid;grid-template-columns:1fr 95px;align-items:center;gap:10px;}
+.reveal .slides .valbar b {font-weight:600;font-variant-numeric:tabular-nums;text-align:right;}
+.reveal .slides .rail {height:15px;background:#e1e9ea;}
+.reveal .slides .rail span {display:block;height:100%;}
+.reveal .slides .scales,.reveal .slides .pie-tabla {font-size:18px;border:0;color:#435d6a;}
+.reveal .slides .territorio {text-align:left;padding:22px 20px;line-height:1.2;}
+.reveal .slides .ejemplos {font-size:27px;font-weight:600;}
+.reveal .slides .territorio table {margin:15px 0;font-size:23px;}
+.reveal .slides .territorio td:not(:first-child),.reveal .slides .territorio th:not(:first-child){text-align:right;}
+body:has(.cover.present) .reveal .footer {visibility:hidden;}
+
+/* Tablas y figuras para proyección e impresión a 16:9. */
+.reveal .slides .objetivos .lead p {font-size:32px;}
+.reveal .slides .objetivos .unit p:last-child {font-size:25px;}
+.reveal .slides .variables table {font-size:21px;line-height:1.13;}
+.reveal .slides .variables td,.reveal .slides .variables th {padding:7px 10px;}
+.reveal .slides .variables .take p,.reveal .slides .estadisticos .take p {font-size:24px;}
+.reveal .slides .estadisticos td,.reveal .slides .estadisticos th {padding:13px 9px;}
+.reveal .slides .estadisticos td {font-variant-numeric:tabular-nums;}
+.reveal .slides .graficas .chartpair img {height:365px;}
+.reveal .slides .territorial .lectura p {font-size:25px;}
+.reveal .slides .panel-provincias {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:23px;}
+.reveal .slides table.prov {font-size:19px;line-height:1.08;background:#fff;font-variant-numeric:tabular-nums;}
+.reveal .slides table.prov th,.reveal .slides table.prov td {padding:6px 7px;}
+.reveal .slides table.prov td:first-child {white-space:nowrap;}
+.reveal .slides table.prov .calor {text-align:right;}
+.reveal .slides table.prov .baja {background:#e5edf0;color:#17384e;}
+.reveal .slides table.prov .media {background:#a3c7ce;color:#123346;}
+.reveal .slides table.prov .alta {background:#176780;color:white;}
+.reveal .slides table.prov .suprimida {background:#f0efec;text-align:center;color:#535c60;font-size:16px;}
+.reveal .slides .barra-va {display:grid;grid-template-columns:minmax(20px,1fr) 67px;gap:6px;align-items:center;text-align:right;}
+.reveal .slides .trazo {background:#e8edf0;height:9px;}
+.reveal .slides .trazo i {background:#b7812f;height:100%;display:block;}
+.reveal .slides .historia .cell-output-display img {max-height:310px;width:auto;max-width:100%;margin:0;}
+.reveal .slides .historia .cell-output-display p {text-align:center;margin:0;}
+.reveal .slides .bibliografia .csl-entry,.reveal .slides .bibliografia li {font-size:23px;line-height:1.23;margin:0 0 13px;}
+.reveal .slides .bibliografia .csl-entry {padding-left:1em;text-indent:-1em;}
+.reveal .slides .bibliografia .references {margin-bottom:24px;}
+@media print {
+  .reveal .slides .calor,.reveal .slides .trazo i {print-color-adjust:exact;}
+}
+
+.reveal .slides .variables table col:nth-child(1) {width:18% !important;}
+.reveal .slides .variables table col:nth-child(2) {width:24% !important;}
+.reveal .slides .variables table col:nth-child(3) {width:26% !important;}
+.reveal .slides .variables table col:nth-child(4) {width:32% !important;}
+.reveal .slides .variables td,.reveal .slides .variables th {padding:5px 8px;}
+.reveal .slides .territorial table.prov td {padding-top:4px;padding-bottom:4px;}
+.reveal .slides .territorial .refs p {margin-top:4px;}

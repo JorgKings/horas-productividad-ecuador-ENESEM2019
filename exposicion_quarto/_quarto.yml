@@ -1,0 +1,22 @@
+project:
+  type: default
+lang: es
+bibliography: ../references.bib
+csl: ../documentacion/apa.csl
+suppress-bibliography: true
+format:
+  revealjs:
+    theme: [default, estilo_unl.scss]
+    slide-level: 2
+    slide-number: c/t
+    width: 1280
+    height: 720
+    margin: 0.045
+    transition: none
+    center: false
+    embed-resources: true
+    html-math-method: mathml
+    controls: true
+    progress: true
+    navigation-mode: linear
+    footer: "Universidad Nacional de Loja · Planificación Territorial · ENESEM 2019"

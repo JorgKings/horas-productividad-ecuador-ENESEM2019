@@ -1,0 +1,24 @@
+project:
+  type: default
+
+lang: es
+bibliography: ../references.bib
+csl: ../documentacion/apa.csl
+suppress-bibliography: true
+
+format:
+  revealjs:
+    theme: [default, estilo_unl.scss]
+    slide-number: c/t
+    width: 1280
+    height: 720
+    margin: 0.055
+    transition: fade
+    center: false
+    fig-align: center
+    embed-resources: true
+    html-math-method: katex
+    controls: true
+    progress: true
+    navigation-mode: linear
+    footer: "UNL · Planificación Territorial | ENESEM 2019 (INEC)"
