@@ -21,3 +21,35 @@
 # Evidencia de máquina y listados de trabajo
 /documentacion/issue_3_ejecucion.txt
 /documentacion/local/
+
+
+# Presentación local: no publicar en GitHub
+/exposicion_quarto/
+
+# Instrucciones y configuraciones de agentes de IA
+AGENTS.md
+**/AGENTS.md
+/AGENTS.override.md
+/.agents/
+/.agents/
+/.agent/
+/.cline/
+/.cursor/
+/.claude/
+/.gemini/
+/.antigravity/
+/.codex/
+/.aider*
+/.mcp.json
+/.mcp.json
+/.vscode/
+
+# Archivos de trabajo de agentes
+*.code-workspace
+
+# Cachés y salidas temporales adicionales
+**/.quarto/
+**/__pycache__/
+*.log
+*.bak
+*.tmp
